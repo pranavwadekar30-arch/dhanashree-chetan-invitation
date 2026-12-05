@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-serif-editorial: "Playfair Display", Georgia, serif;
+  --font-sans-ui: "Montserrat", system-ui, -apple-system, sans-serif;
+
+  --color-navy-primary: #102D55;
+  --color-navy-deep: #0B2142;
+  --color-royal-blue: #24528A;
+  --color-secondary-blue: #416A9E;
+  --color-soft-blue: #EAF0F8;
+  --color-light-blue: #D5E1F0;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body {
+    background-color: #ffffff;
+    color: #102D55;
+    font-family: var(--font-sans-ui);
+    overflow-x: hidden;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+.font-display-serif {
+  font-family: var(--font-display);
+}
+
+.font-editorial-serif {
+  font-family: var(--font-serif-editorial);
+}
+
+.font-ui-sans {
+  font-family: var(--font-sans-ui);
+}
+
+.font-devanagari {
+  font-family: "Noto Serif Devanagari", serif;
+}
+
+.perspective-envelope {
+  perspective: 1400px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* Subtle cotton stationery paper grain using only soft navy-tinted dots on crisp white */
+.stationery-paper {
+  background-color: #ffffff;
+  background-image: radial-gradient(rgba(16, 45, 85, 0.025) 1px, transparent 0);
+  background-size: 24px 24px;
+}
