@@ -1,6 +1,7 @@
+
 export const INVITATION_CONTENT = {
   blessing: '॥ श्री गणेशाय नमः ॥',
-  ganpatiSrc: '/assets/ganpati-medallion.png',
+  ganpatiSrc: `${import.meta.env.BASE_URL}assets/ganpati-medallion.png`,
   bride: 'Dhanashree',
   groom: 'Chetan',
   occasion: 'ENGAGEMENT PARTY',

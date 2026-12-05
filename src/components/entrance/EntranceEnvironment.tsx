@@ -1,8 +1,11 @@
+
 import React from 'react';
 import { INVITATION_CONTENT } from '../../data/invitation';
 import { DCMonogram } from '../DCMonogram';
 import { InnerBallroomDoors } from './InnerBallroomDoors';
 import { OuterEntranceDoors } from './OuterEntranceDoors';
+
+const BASE_URL = import.meta.env.BASE_URL;
 
 interface EntranceLayoutSpec {
   outerFacadeSrc: string;
@@ -20,10 +23,10 @@ interface EntranceLayoutSpec {
 }
 
 const DESKTOP_SPEC: EntranceLayoutSpec = {
-  outerFacadeSrc: '/assets/entrance/outer-desktop.png',
-  foyerSrc: '/assets/entrance/foyer-desktop.png',
-  doorLeftSrc: '/assets/entrance/door-left-desktop.png',
-  doorRightSrc: '/assets/entrance/door-right-desktop.png',
+  outerFacadeSrc: `${BASE_URL}assets/entrance/outer-desktop.png`,
+  foyerSrc: `${BASE_URL}assets/entrance/foyer-desktop.png`,
+  doorLeftSrc: `${BASE_URL}assets/entrance/door-left-desktop.png`,
+  doorRightSrc: `${BASE_URL}assets/entrance/door-right-desktop.png`,
   stageClassName:
     'relative shrink-0 w-[max(100vw,calc(100dvh*16/9))] h-[max(100dvh,calc(100vw*9/16))]',
   transformOrigin: '50% 71%',
@@ -62,10 +65,10 @@ const DESKTOP_SPEC: EntranceLayoutSpec = {
 };
 
 const MOBILE_SPEC: EntranceLayoutSpec = {
-  outerFacadeSrc: '/assets/entrance/outer-mobile.png',
-  foyerSrc: '/assets/entrance/foyer-mobile.png',
-  doorLeftSrc: '/assets/entrance/door-left-mobile.png',
-  doorRightSrc: '/assets/entrance/door-right-mobile.png',
+  outerFacadeSrc: `${BASE_URL}assets/entrance/outer-mobile.png`,
+  foyerSrc: `${BASE_URL}assets/entrance/foyer-mobile.png`,
+  doorLeftSrc: `${BASE_URL}assets/entrance/door-left-mobile.png`,
+  doorRightSrc: `${BASE_URL}assets/entrance/door-right-mobile.png`,
   stageClassName:
     'relative shrink-0 w-[max(100vw,calc(100dvh*9/16))] h-[max(100dvh,calc(100vw*16/9))]',
   transformOrigin: '50% 70%',
