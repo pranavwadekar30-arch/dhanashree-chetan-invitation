@@ -63,6 +63,10 @@ export const EntranceAnimation: React.FC<EntranceAnimationProps> = ({ onOpened }
       return;
     }
 
+    const zoomDoor1 = isPortrait ? 1.5 : 2.0;
+    const zoomDoor2 = isPortrait ? 3.0 : 4.6;
+    const zoomThrough = isPortrait ? 5.0 : 6.8;
+
     const tl = gsap.timeline({
       onComplete: () => {
         onOpened();
@@ -75,7 +79,7 @@ export const EntranceAnimation: React.FC<EntranceAnimationProps> = ({ onOpened }
       {
         opacity: 0,
         y: 6,
-        duration: 0.25,
+        duration: 0.2,
         ease: 'power2.out',
       },
       0,
@@ -85,95 +89,94 @@ export const EntranceAnimation: React.FC<EntranceAnimationProps> = ({ onOpened }
       headerRef.current,
       {
         opacity: 0,
-        duration: 0.35,
+        duration: 0.28,
         ease: 'power2.out',
       },
-      0.15,
+      0.08,
     );
 
-    // Stage 2: Outer entrance glass doors swing open on outer hinges
+    // 1. Camera zooms towards the first door
+    tl.to(
+      stageRef.current,
+      {
+        scale: zoomDoor1,
+        duration: 0.52,
+        ease: 'power2.inOut',
+      },
+      0.04,
+    );
+
+    // 2. First door opens naturally and fully (remains open)
     tl.to(
       outerLeftDoorRef.current,
       {
-        rotateY: 88,
-        duration: 1.0,
+        rotateY: 108,
+        duration: 0.62,
         ease: 'power2.inOut',
       },
-      0.06,
+      0.5,
     );
-
     tl.to(
       outerRightDoorRef.current,
       {
-        rotateY: -88,
-        duration: 1.0,
+        rotateY: -108,
+        duration: 0.62,
         ease: 'power2.inOut',
       },
-      0.06,
+      0.5,
     );
 
-    // Continuous smooth forward camera glide across the outer threshold into the inner foyer
+    // 3. Camera moves smoothly through open first door towards the second door
     tl.to(
       stageRef.current,
       {
-        scale: 1.48,
-        duration: 1.55,
+        scale: zoomDoor2,
+        duration: 0.66,
         ease: 'power2.inOut',
       },
-      0.42,
+      1.06,
     );
 
-    // Stage 3 (overlapping seamlessly, zero pause): Inner ballroom doors swing inward
+    // 4. Second door starts opening promptly and smoothly (matching first door quality, both remain open)
     tl.to(
       innerLeftDoorRef.current,
       {
-        rotateY: 85,
-        duration: 1.15,
-        ease: 'power3.inOut',
+        rotateY: 106,
+        duration: 0.56,
+        ease: 'power2.inOut',
       },
-      0.72,
+      1.68,
     );
-
     tl.to(
       innerRightDoorRef.current,
       {
-        rotateY: -85,
-        duration: 1.15,
-        ease: 'power3.inOut',
+        rotateY: -106,
+        duration: 0.56,
+        ease: 'power2.inOut',
       },
-      0.72,
+      1.68,
     );
 
-    // Luminous threshold illumination as inner ballroom opens
-    tl.to(
-      interiorRevealRef.current,
-      {
-        opacity: 1,
-        duration: 0.65,
-        ease: 'power2.out',
-      },
-      0.85,
-    );
-
-    // Stage 4–5: Glide smoothly through the open inner doors into the live website
+    // 5. Camera glides smoothly through the open second door into the bright interior
     tl.to(
       stageRef.current,
       {
-        scale: 2.05,
-        duration: 0.65,
-        ease: 'power2.out',
+        scale: zoomThrough,
+        duration: 0.72,
+        ease: 'power2.inOut',
       },
-      1.92,
+      2.38,
     );
 
+    // 6. Seamless reveal of the invitation website
     tl.to(
       containerRef.current,
       {
         opacity: 0,
-        duration: 0.52,
+        duration: 0.4,
         ease: 'power2.out',
       },
-      2.02,
+      2.85,
     );
   };
 

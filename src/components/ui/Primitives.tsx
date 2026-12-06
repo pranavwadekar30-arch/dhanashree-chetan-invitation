@@ -68,11 +68,13 @@ export const EditorialCard: React.FC<EditorialCardProps> = ({
 
 interface ActionButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'navy' | 'white' | 'outlineWhite' | 'outlineNavy';
+  size?: 'default' | 'compact';
   children: React.ReactNode;
 }
 
 export const ActionButton: React.FC<ActionButtonProps> = ({
   variant = 'navy',
+  size = 'default',
   className = '',
   children,
   ...rest
@@ -86,10 +88,15 @@ export const ActionButton: React.FC<ActionButtonProps> = ({
       'border border-[#102D55] bg-white text-[#102D55] hover:bg-[#EAF0F8] focus-visible:outline-[#102D55]',
   };
 
+  const sizeClasses: Record<NonNullable<ActionButtonProps['size']>, string> = {
+    default: 'gap-2.5 px-4 sm:px-6 py-3 text-xs tracking-[0.14em] sm:tracking-[0.18em] leading-snug',
+    compact: 'gap-1.5 px-3 py-2.5 text-[11px] tracking-[0.09em] leading-tight',
+  };
+
   return (
     <button
       {...rest}
-      className={`inline-flex items-center justify-center gap-2.5 min-h-[44px] px-4 sm:px-6 py-3 ${DESIGN_TOKENS.radii.control} font-ui-sans text-xs font-semibold tracking-[0.14em] sm:tracking-[0.18em] uppercase text-center leading-snug transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 disabled:opacity-75 ${variantClasses[variant]} ${className}`}
+      className={`inline-flex items-center justify-center min-h-[44px] ${sizeClasses[size]} ${DESIGN_TOKENS.radii.control} font-ui-sans font-semibold uppercase text-center transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 disabled:opacity-75 ${variantClasses[variant]} ${className}`}
     >
       {children}
     </button>

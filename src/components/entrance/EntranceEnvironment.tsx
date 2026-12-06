@@ -1,11 +1,8 @@
-
 import React from 'react';
-import { INVITATION_CONTENT } from '../../data/invitation';
 import { DCMonogram } from '../DCMonogram';
+import { DoorwayWebsitePreview } from './DoorwayWebsitePreview';
 import { InnerBallroomDoors } from './InnerBallroomDoors';
 import { OuterEntranceDoors } from './OuterEntranceDoors';
-
-const BASE_URL = import.meta.env.BASE_URL;
 
 interface EntranceLayoutSpec {
   outerFacadeSrc: string;
@@ -23,30 +20,29 @@ interface EntranceLayoutSpec {
 }
 
 const DESKTOP_SPEC: EntranceLayoutSpec = {
-  outerFacadeSrc: `${BASE_URL}assets/entrance/outer-desktop.png`,
-  foyerSrc: `${BASE_URL}assets/entrance/foyer-desktop.png`,
-  doorLeftSrc: `${BASE_URL}assets/entrance/door-left-desktop.png`,
-  doorRightSrc: `${BASE_URL}assets/entrance/door-right-desktop.png`,
+  outerFacadeSrc: '/assets/entrance/outer-desktop.png',
+  foyerSrc: '/assets/entrance/foyer-desktop.png',
+  doorLeftSrc: '/assets/entrance/door-left-desktop.png',
+  doorRightSrc: '/assets/entrance/door-right-desktop.png',
   stageClassName:
     'relative shrink-0 w-[max(100vw,calc(100dvh*16/9))] h-[max(100dvh,calc(100vw*9/16))]',
-  transformOrigin: '50% 71%',
-  // Exact transparent portal rectangle of 1376x768 outer-desktop.png: x=[626..751], y=[460..632]
+  transformOrigin: '50.04% 71.15%',
+  // Exact transparent portal rectangle of 1376x768 outer-desktop.png: x=[626..750], y=[460..631]
   outerApertureStyle: {
     left: '45.4942%',
     top: '59.8958%',
     width: '9.0843%',
     height: '22.3958%',
   },
-  // Positions 16:9 foyer-desktop.png behind outer glass doorway so fluted navy pilasters,
-  // coffered lighting, marble floor inlay, and inner ballroom doors read clearly
+  // Positions 16:9 foyer-desktop.png collinearly behind outer doorway so inner doorway sits dead-center
   innerFoyerPlacementStyle: {
     left: '50%',
-    top: '-16%',
+    top: '-18.5%',
     width: '320%',
     height: '132%',
-    transform: 'translateX(-50%)',
+    transform: 'translateX(-50.29%)',
   },
-  // Exact inner doorway inside 1376x768 foyer-desktop.png: x=[630..754], y=[312..492]
+  // Exact transparent doorway inside 1376x768 foyer-desktop.png: x=[630..753], y=[312..491]
   innerDoorwayStyle: {
     left: '45.7849%',
     top: '40.6250%',
@@ -61,33 +57,33 @@ const DESKTOP_SPEC: EntranceLayoutSpec = {
     height: '7.0%',
   },
   outerPerspective: '620px',
-  innerPerspective: '540px',
+  innerPerspective: '220px',
 };
 
 const MOBILE_SPEC: EntranceLayoutSpec = {
-  outerFacadeSrc: `${BASE_URL}assets/entrance/outer-mobile.png`,
-  foyerSrc: `${BASE_URL}assets/entrance/foyer-mobile.png`,
-  doorLeftSrc: `${BASE_URL}assets/entrance/door-left-mobile.png`,
-  doorRightSrc: `${BASE_URL}assets/entrance/door-right-mobile.png`,
+  outerFacadeSrc: '/assets/entrance/outer-mobile.png',
+  foyerSrc: '/assets/entrance/foyer-mobile.png',
+  doorLeftSrc: '/assets/entrance/door-left-mobile.png',
+  doorRightSrc: '/assets/entrance/door-right-mobile.png',
   stageClassName:
     'relative shrink-0 w-[max(100vw,calc(100dvh*9/16))] h-[max(100dvh,calc(100vw*16/9))]',
-  transformOrigin: '50% 70%',
-  // Exact transparent portal rectangle of 768x1376 outer-mobile.png: x=[298..476], y=[824..1106]
+  transformOrigin: '50.39% 70.25%',
+  // Exact transparent portal rectangle of 768x1376 outer-mobile.png: x=[298..475], y=[824..1105]
   outerApertureStyle: {
     left: '38.8021%',
     top: '59.8837%',
     width: '23.1771%',
     height: '20.4942%',
   },
-  // Aligns 9:16 foyer-mobile.png behind outer-mobile double doorway
+  // Aligns 9:16 foyer-mobile.png collinearly behind outer-mobile double doorway
   innerFoyerPlacementStyle: {
     left: '50%',
-    top: '-22%',
+    top: '-29%',
     width: '165%',
     height: '146%',
     transform: 'translateX(-50%)',
   },
-  // Exact inner doorway inside 768x1376 foyer-mobile.png: x=[307..467], y=[624..886]
+  // Exact transparent doorway inside 768x1376 foyer-mobile.png: x=[307..466], y=[624..885]
   innerDoorwayStyle: {
     left: '39.9740%',
     top: '45.3488%',
@@ -102,7 +98,7 @@ const MOBILE_SPEC: EntranceLayoutSpec = {
     height: '5.8%',
   },
   outerPerspective: '640px',
-  innerPerspective: '560px',
+  innerPerspective: '260px',
 };
 
 interface EntranceEnvironmentProps {
@@ -148,38 +144,25 @@ export const EntranceEnvironment: React.FC<EntranceEnvironmentProps> = ({
         >
           {/* INNER ARCHITECTURAL FOYER (visible through the outer glass doors!) */}
           <div style={spec.innerFoyerPlacementStyle} className="relative">
-            {/* LAYER 0: Live Rendered Invitation Card Preview Unveiled Through Inner Ballroom Doors */}
+            {/* LAYER 0 (z-5): Authentic Crisp Partial View of the Wedding Invitation Website Behind the Second Door */}
             <div
               ref={interiorRevealRef}
               style={spec.innerDoorwayStyle}
-              className="absolute z-0 bg-[#0B2142] flex items-center justify-center p-1.5 overflow-hidden pointer-events-none"
+              className="absolute z-5 overflow-hidden pointer-events-none bg-white"
               aria-hidden="true"
             >
-              <div className="w-full h-full rounded-[8px] bg-gradient-to-b from-[#0B2142] via-[#102D55] to-[#0B2142] flex items-center justify-center p-1">
-                <div className="w-full max-w-[140px] rounded-[8px] bg-white border border-white/80 shadow-[0_10px_28px_rgba(7,23,49,0.55)] px-1.5 py-2 flex flex-col items-center text-center">
-                  <img
-                    src={INVITATION_CONTENT.ganpatiSrc}
-                    alt=""
-                    className="w-4 sm:w-5 h-auto object-contain mb-0.5"
-                  />
-                  <p className="font-devanagari text-[4.5px] text-[#102D55] mb-0.5">
-                    {INVITATION_CONTENT.blessing}
-                  </p>
-                  <p className="font-display-serif italic font-semibold text-[7.5px] sm:text-[9px] leading-tight text-[#102D55]">
-                    {INVITATION_CONTENT.bride} &amp; {INVITATION_CONTENT.groom}
-                  </p>
-                  <span className="w-4 h-px bg-[#102D55]/25 my-0.5" />
-                  <p className="font-ui-sans font-bold text-[4px] tracking-[0.16em] text-[#24528A] uppercase">
-                    {INVITATION_CONTENT.occasion}
-                  </p>
-                  <p className="font-editorial-serif text-[4.5px] text-[#102D55] mt-0.5">
-                    {INVITATION_CONTENT.dateLabel}
-                  </p>
-                </div>
-              </div>
+              <DoorwayWebsitePreview />
+
+              {/* Subtle architectural threshold depth shadow along doorway jambs only */}
+              <div
+                style={{
+                  boxShadow: 'inset 0 6px 16px rgba(11, 33, 66, 0.24)',
+                }}
+                className="absolute inset-0 pointer-events-none"
+              />
             </div>
 
-            {/* LAYER 1: Inner Grand Ballroom Solid Navy Molded Double Doors */}
+            {/* LAYER 1 (z-10): Inner Grand Ballroom Solid Navy Molded Double Doors (THE ONE SECOND DOOR) */}
             <div
               style={{
                 ...spec.innerDoorwayStyle,
@@ -195,12 +178,12 @@ export const EntranceEnvironment: React.FC<EntranceEnvironmentProps> = ({
               />
             </div>
 
-            {/* LAYER 2: Luminous White-and-Navy Marble Transitional Foyer */}
+            {/* LAYER 2 (z-20): Luminous White-and-Navy Marble Transitional Foyer Mask (with exact transparent doorway cutout) */}
             <img
               src={spec.foyerSrc}
               alt=""
               aria-hidden="true"
-              className="relative z-20 w-full h-full object-fill pointer-events-none select-none block"
+              className="absolute inset-0 z-20 w-full h-full object-fill pointer-events-none select-none block"
             />
           </div>
         </div>

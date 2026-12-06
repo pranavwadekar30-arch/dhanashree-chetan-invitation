@@ -2,6 +2,7 @@ import React from 'react';
 import { Sparkles } from 'lucide-react';
 import { DESIGN_TOKENS } from '../theme/tokens';
 import { MAX_MESSAGE_LENGTH, MAX_NAME_LENGTH, WishValidationErrors } from '../utils/wishes';
+import { EnvelopeBotanicalSpray } from './FloralOrnaments';
 import { ActionButton } from './ui/Primitives';
 
 interface PersonalGreetingFormProps {
@@ -28,15 +29,35 @@ export const PersonalGreetingForm: React.FC<PersonalGreetingFormProps> = ({
   return (
     <div
       data-testid="greeting-form-panel"
-      className={`mx-auto w-full max-w-[500px] ${DESIGN_TOKENS.radii.card} stationery-paper border-[1.25px] border-[#102D55] p-2 sm:p-2.5 ${DESIGN_TOKENS.shadows.panel}`}
+      className={`mx-auto w-full max-w-[520px] ${DESIGN_TOKENS.radii.card} bg-[#ECF3FB] border-[1.5px] border-[#102D55] p-2.5 sm:p-3 ${DESIGN_TOKENS.shadows.panel}`}
     >
-      <div className="rounded-[12px] sm:rounded-[14px] border border-[#24528A]/25 px-4 py-5 sm:px-7 sm:py-6">
-        <form onSubmit={onSubmit} noValidate className="flex flex-col min-w-0">
-          <div className="text-center mb-5">
-            <h3 className="font-display-serif text-[clamp(1.2rem,3.6vw,1.5rem)] font-semibold tracking-[0.06em] text-[#102D55] uppercase leading-snug mb-1.5 text-balance">
-              A MESSAGE FOR DHANASHREE &amp; CHETAN
+      <div className="relative overflow-hidden rounded-[12px] sm:rounded-[14px] bg-white stationery-paper border border-[#24528A]/45 px-5 py-7 sm:px-9 sm:py-8">
+        {/* Bespoke correspondence letter inner hairline rule */}
+        <div
+          className="pointer-events-none absolute inset-2.5 rounded-[8px] border border-dashed border-[#24528A]/25"
+          aria-hidden="true"
+        />
+
+        {/* Exact same lush Top-Right & Bottom-Left floral sprays as the emerging envelope letter */}
+        <EnvelopeBotanicalSpray className="pointer-events-none absolute -top-2 -right-2 w-24 h-24 sm:w-28 sm:h-28 opacity-95" />
+        <EnvelopeBotanicalSpray
+          flip
+          className="pointer-events-none absolute -bottom-2 -left-2 w-24 h-24 sm:w-28 sm:h-28 opacity-95"
+        />
+
+        <form onSubmit={onSubmit} noValidate className="relative z-10 flex flex-col min-w-0">
+          <div className="text-center mb-6 px-6 sm:px-10">
+            <p className="font-ui-sans text-[10px] font-bold tracking-[0.26em] text-[#24528A] uppercase mb-1.5">
+              FROM THE ENVELOPE · PERSONAL NOTE
+            </p>
+            <h3 className="font-display-serif italic text-[clamp(1.35rem,3.8vw,1.7rem)] font-semibold tracking-[0.02em] text-[#102D55] leading-snug mb-2.5 text-balance">
+              A Message for Dhanashree &amp; Chetan
             </h3>
-            <div className="mx-auto w-14 h-px bg-[#102D55]/30" aria-hidden="true" />
+            <div className="mx-auto flex items-center justify-center gap-2" aria-hidden="true">
+              <span className="w-10 h-px bg-[#24528A]/40" />
+              <span className="w-1.5 h-1.5 rotate-45 bg-[#24528A]" />
+              <span className="w-10 h-px bg-[#24528A]/40" />
+            </div>
           </div>
 
           {/* YOUR NAME */}
@@ -91,7 +112,7 @@ export const PersonalGreetingForm: React.FC<PersonalGreetingFormProps> = ({
               placeholder="Write your heartfelt wishes for the couple"
               aria-invalid={Boolean(errors.message)}
               aria-describedby={errors.message ? 'guest-wishes-error' : undefined}
-              className={`w-full px-3.5 py-2.5 bg-white ${DESIGN_TOKENS.radii.input} border border-[#102D55]/35 text-[#102D55] placeholder:text-[#416A9E]/60 font-ui-sans text-sm leading-relaxed focus:outline-none focus:border-[#102D55] focus:ring-1 focus:ring-[#102D55] resize-y`}
+              className={`w-full px-3.5 py-2.5 bg-white ${DESIGN_TOKENS.radii.input} border border-[#102D55]/35 text-[#102D55] placeholder:text-[#416A9E]/60 font-ui-sans text-sm leading-relaxed focus:outline-none focus:border-[#102D55] focus:ring-1 focus:ring-[#102D55] resize-none`}
             />
             {errors.message && (
               <p

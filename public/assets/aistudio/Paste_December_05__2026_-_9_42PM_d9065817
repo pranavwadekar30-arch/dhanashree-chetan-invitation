@@ -1,0 +1,978 @@
+# DHANASHREE & CHETAN — COMPLETE EXPERIENCE REFINEMENT AND FINAL INTERACTION REDESIGN
+
+## PROJECT CONTEXT
+
+You are working on an existing React + Vite digital engagement invitation website for Dhanashree and Chetan.
+
+This website already has a working visual identity, entrance animation, double-door interaction, foyer transition, invitation, envelope animation, guest-wishes form, greeting-card generation and WhatsApp-related functionality.
+
+Your responsibility is to refine the existing implementation and improve the complete experience.
+
+THIS IS NOT A NEW WEBSITE PROJECT.
+
+Do not generate a new website from scratch. Do not replace the existing architecture. Do not unnecessarily rewrite working components.
+
+You must first inspect the entire existing project, understand its structure and identify exactly how each part works before implementing changes.
+
+The objective is to make the existing invitation feel like a professionally art-directed, premium, realistic and emotionally memorable engagement experience.
+
+The final experience must be:
+- Elegant.
+- Personal.
+- Clean.
+- Visually balanced.
+- Realistic.
+- Responsive.
+- Smoothly animated.
+- Easy to understand.
+- Technically reliable.
+
+The website must continue to work locally and on GitHub Pages.
+
+---
+
+# PART 1 — NON-NEGOTIABLE DESIGN IDENTITY
+
+Preserve the existing white-and-navy-blue design language.
+
+The visual direction should be inspired by premium contemporary wedding stationery and refined editorial design.
+
+## Colour system
+
+Primary:
+- Clean white.
+- Deep navy blue.
+- Refined mid-blue where appropriate.
+
+Supporting:
+- Very subtle cool grey for secondary information.
+- White backgrounds with navy borders.
+- Navy backgrounds with white typography.
+
+Avoid:
+- Gold-heavy designs.
+- Beige and cream.
+- Brown.
+- Pink.
+- Red.
+- Orange.
+- Green as a general design colour.
+- Neon colours.
+- Excessive gradients.
+- Excessive shadows.
+- Heavy glassmorphism.
+
+The only exception to the existing colour palette is the WhatsApp action button, where a restrained WhatsApp green is acceptable and appropriate.
+
+## Typography direction
+
+Use a refined combination of:
+1. Elegant serif typography for couple names, major headings and emotional messages.
+2. Highly readable modern sans-serif typography for supporting information, instructions and buttons.
+
+The design must feel sophisticated, not overly traditional.
+
+Use consistent letter spacing, line heights, font weights and margins.
+
+Do not mix too many typefaces.
+
+---
+
+# PART 2 — COMPLETE TYPOGRAPHY REFINEMENT
+
+The existing website uses typography that is slightly too small.
+
+Increase font sizes throughout the website.
+
+The general target is approximately 2–3 units larger than the current size.
+
+Examples:
+
+- 10px becomes approximately 13px.
+- 12px becomes approximately 15px.
+- 14px becomes approximately 17px.
+- 16px becomes approximately 19px.
+- 20px becomes approximately 23px.
+
+These are examples, not a rigid global replacement.
+
+Inspect each element individually.
+
+## Typography hierarchy
+
+### Main invitation
+
+Improve:
+- Dhanashree.
+- Chetan.
+- Engagement Party.
+- Date.
+- Time.
+- Venue name.
+- Venue address.
+- Supporting invitation text.
+
+The couple's names must have strong visual importance.
+
+### Guest interaction
+
+Improve:
+- Guest name field label.
+- Wishes field label.
+- Placeholder text.
+- Instructions.
+- Edit Wishes.
+- Send Greeting.
+- Download Card.
+- Supporting descriptions.
+
+### Thank-you screen
+
+This is especially important.
+
+The thank-you heading and couple names must feel prominent and beautifully typeset.
+
+Do not use excessively small typography for emotional content.
+
+## Rules
+
+- Maintain the existing visual hierarchy.
+- Avoid awkward text wrapping.
+- Avoid clipping.
+- Avoid overlap.
+- Maintain readable line spacing.
+- Keep sufficient breathing room.
+- Use responsive font scaling where needed.
+
+Do not make everything the same size.
+
+The goal is improved readability and visual impact.
+
+---
+
+# PART 3 — GANPATI IMAGE REFINEMENT
+
+The existing Ganpati image must remain exactly the same original artwork.
+
+Do not regenerate it.
+Do not redraw it.
+Do not replace it.
+Do not distort it.
+
+Increase its visible size by approximately 25–30%, depending on the existing composition.
+
+Requirements:
+
+1. Preserve its original aspect ratio.
+2. Keep it properly centred.
+3. Make it more visually prominent.
+4. Maintain sufficient spacing around it.
+5. Ensure that it does not collide with headings or other text.
+6. Keep it crisp and properly rendered.
+7. Maintain appropriate proportions on mobile.
+
+The Ganpati artwork should feel like an important part of the invitation rather than a small decorative icon.
+
+---
+
+# PART 4 — IMPROVE THE GREETING CARD DESIGN
+
+The existing greeting card already has a good direction.
+
+Do not discard its current identity.
+
+Instead, refine the composition and make it more complete.
+
+The main issue is that too much space is currently unused.
+
+We want to use that space meaningfully.
+
+## Proposed card composition
+
+Use this as the intended hierarchy:
+
+### Top section
+
+- Elegant D&C monogram.
+- Refined decorative line or subtle border.
+- Enlarged Ganpati artwork.
+- A small engagement-related greeting.
+
+### Middle section
+
+Introduce:
+
+A LITTLE MESSAGE FOR YOU
+
+This heading should be visually distinct and elegant.
+
+It should introduce the personal wishes section.
+
+### Personal message section
+
+Display:
+
+- Guest's name.
+- Their personal wishes.
+- Appropriate line spacing.
+- A subtle decorative separator.
+
+The guest's name and message must remain the central focus of the card.
+
+### Closing section
+
+Include a small elegant closing detail for Dhanashree and Chetan.
+
+Do not introduce unnecessary paragraphs or random decorative elements.
+
+## Card dimensions
+
+Maintain:
+
+1080 × 1350 pixels.
+
+Aspect ratio:
+
+4:5.
+
+The card must be generated as a standalone PNG.
+
+It must:
+- Render correctly at its intended resolution.
+- Maintain its layout.
+- Avoid clipped text.
+- Support longer guest messages.
+- Use appropriate safe margins.
+- Remain readable on phones.
+- Look polished when shared through WhatsApp.
+
+Do not simply scale up every element.
+
+Rebalance the entire composition.
+
+---
+
+# PART 5 — RESPONSIVE GREETING CARD AND CONTROL LAYOUT
+
+The existing cards and controls below the invitation are not displaying properly on laptop screens.
+
+This must be corrected.
+
+Inspect the entire responsive layout.
+
+## Laptop screens
+
+Support typical laptop widths such as:
+- 1280px.
+- 1366px.
+- 1440px.
+- 1536px.
+
+Requirements:
+
+- Cards should use the available space properly.
+- No unnecessary horizontal scrolling.
+- Buttons must not overflow.
+- Button labels must remain readable.
+- Card previews must have sensible maximum widths.
+- Actions should be visually grouped.
+- The layout must not look compressed.
+- Avoid excessive empty space.
+- Maintain consistent spacing.
+- Keep all important controls accessible without awkward scrolling.
+
+## Desktop
+
+Use a balanced maximum content width.
+
+Do not stretch a small card to fill the entire screen.
+
+Maintain a clear relationship between the card preview and its controls.
+
+## Mobile
+
+- Stack components naturally.
+- Keep buttons easy to tap.
+- Avoid horizontal scrolling.
+- Preserve readable text.
+- Keep the card preview within the viewport.
+- Maintain proper spacing.
+
+Do not fix laptop responsiveness by making the entire interface smaller.
+
+Use responsive grids, flex layouts and sensible breakpoints.
+
+---
+
+# PART 6 — ENTRANCE ENVIRONMENT: REALISTIC BANQUET HALL
+
+The existing entrance animation and double-door concept are beautiful.
+
+We want to retain them.
+
+However, the current architecture looks too much like a palace or an excessively luxurious royal hotel.
+
+The venue should look like a real Indian banquet hall that a normal family with a running business would book for an engagement celebration.
+
+It should be attractive, professionally maintained and tasteful, but believable.
+
+## Exterior
+
+Retain:
+- Existing double-door composition.
+- Existing door opening animation.
+- Existing camera movement.
+- Existing transition sequence.
+- Existing desktop/mobile behaviour.
+
+Refine the surroundings.
+
+The entrance should resemble an actual commercial banquet hall.
+
+Use:
+- A realistic building facade.
+- Tasteful architectural lighting.
+- A modest entrance canopy.
+- Believable doors.
+- Practical architectural materials.
+- Balanced proportions.
+- Clean exterior finishes.
+- Subtle event-venue detailing.
+
+Avoid:
+- Palace columns.
+- Huge royal arches.
+- Excessive marble.
+- Grand palace facades.
+- Royal gates.
+- Mughal architecture.
+- Luxury hotel grandeur.
+- Overly decorative chandeliers.
+
+## Interior foyer
+
+The foyer should resemble a genuine banquet hall reception area.
+
+Use:
+- A realistic lobby.
+- Clean flooring.
+- Practical ceiling design.
+- Tasteful lighting.
+- Modest decorative elements.
+- Realistic wall finishes.
+- Comfortable proportions.
+- A believable connection to the main function space.
+
+The environment must look like a well-maintained, established event venue, not a royal residence.
+
+## Animation preservation
+
+Do not change:
+- Door opening timing.
+- Door opening direction.
+- Camera movement.
+- Existing transitions.
+- Animation triggers.
+- Entrance interaction.
+- Foyer progression.
+- Mobile-specific animation.
+- Desktop-specific animation.
+
+If artwork must be replaced, maintain the existing image dimensions, positioning, perspective, layering and animation compatibility.
+
+The new environment must integrate into the current animation rather than requiring the animation to be rebuilt.
+
+---
+
+# PART 7 — THE MOST IMPORTANT CHANGE: COMPLETE NEW ENDING EXPERIENCE
+
+This section must be implemented with particular care.
+
+We want to redesign what happens AFTER the guest has completed the greeting-card interaction.
+
+The existing envelope should complete its return animation and disappear from the main view.
+
+Then a new, beautifully staged thank-you experience should appear.
+
+This should feel like a cinematic final moment.
+
+Do not simply display the thank-you text immediately.
+
+We want a controlled sequence with multiple visual states.
+
+## 7.1 — Understand the transition
+
+The intended order is:
+
+1. Guest completes their wishes.
+2. Greeting card is generated.
+3. Guest reaches the existing send-greeting interaction.
+4. The existing envelope/letter return animation completes.
+5. The envelope disappears.
+6. A single WhatsApp action button appears.
+7. The button remains alone briefly.
+8. The button smoothly slides down into its final position.
+9. The thank-you card appears through a fade-and-rise animation.
+10. The final thank-you card becomes fully visible.
+11. The WhatsApp button remains positioned directly below it.
+12. This becomes the final resting state of the website.
+
+The transition must be intentional and visually smooth.
+
+No sudden content jumps.
+
+No flickering.
+
+No simultaneous appearance of all elements.
+
+---
+
+## 7.2 — FIRST STATE: ENVELOPE DISAPPEARS
+
+When the existing envelope closing/return animation has completely finished:
+
+- Remove the envelope from the active visual composition.
+- Do not leave an empty envelope outline.
+- Do not show the previous greeting-card editing controls.
+- Do not leave the old letter or form visible.
+- Do not show duplicate cards.
+
+The transition should leave a clean visual stage.
+
+The background should remain consistent with the existing invitation environment.
+
+Do not abruptly change the entire website background.
+
+---
+
+## 7.3 — SECOND STATE: SHOW ONLY THE WHATSAPP BUTTON
+
+Immediately after the envelope disappears, show one clear action button.
+
+At this moment, NOTHING ELSE from the final thank-you screen should be visible.
+
+The button should be the only visible foreground element.
+
+### Button label
+
+SEND WISHES
+
+### Button appearance
+
+The button should be:
+- Clean.
+- Elegant.
+- Clearly readable.
+- Properly sized.
+- Easy to click.
+- Rounded, but not excessively pill-shaped.
+- Professionally aligned.
+
+Use either:
+- A clean white button with navy text and a subtle navy border; OR
+- A restrained WhatsApp-green button with white text and a small WhatsApp icon.
+
+Prefer the version that looks most consistent with the existing website.
+
+The button must not look like a generic default browser button.
+
+### Initial button animation
+
+The button should:
+
+1. Appear centred in the available content area.
+2. Remain alone briefly.
+3. Be fully visible before the next animation begins.
+
+Suggested timing:
+
+- Button entrance: 350–450ms.
+- Initial hold: approximately 700–900ms.
+
+Do not make the animation too slow.
+
+The short isolated appearance should create a deliberate pause.
+
+---
+
+## 7.4 — THIRD STATE: BUTTON SLIDES DOWN
+
+After the short hold, the button should smoothly move downward.
+
+Important:
+
+The button must not disappear and reappear in another location.
+
+It should physically animate from its initial centred position toward its final position below the thank-you card.
+
+The movement should feel continuous.
+
+Use a smooth easing curve.
+
+Suggested duration:
+
+500–700ms.
+
+Avoid:
+- Abrupt position changes.
+- Jumps.
+- Overshooting.
+- Excessive bouncing.
+- Unnatural elastic effects.
+
+The final position should leave enough space for the thank-you card to appear above it.
+
+The button should remain visible throughout this movement.
+
+---
+
+## 7.5 — FOURTH STATE: THANK-YOU CARD APPEARS
+
+As the button moves downward, introduce the thank-you card above it.
+
+The card should appear using a combined animation:
+
+- Fade from transparent to fully visible.
+- Move slightly upward into its final position.
+- Smoothly reveal the text.
+- Settle into its final composition.
+
+Suggested timing:
+
+- Card entrance: 750–1000ms.
+- Small upward movement: approximately 16–24px.
+- Fade: 0 to 1 opacity.
+
+The card should feel as though it is gently emerging into view.
+
+It must not look like a popup, modal or notification.
+
+It should feel like the natural final page of the invitation.
+
+The button and card animations should be coordinated.
+
+The button moves down while the thank-you card emerges above it.
+
+The card should not cover the button.
+
+---
+
+# PART 8 — EXACT THANK-YOU CARD CONTENT
+
+This is the most important copy requirement.
+
+The final card must display EXACTLY the following text:
+
+THANK YOU
+
+DHANASHREE & CHETAN
+
+Your lovely wishes mean the world to us.
+
+Thank you for being part of our happiness.
+
+Do not rewrite this copy.
+
+Do not add additional paragraphs.
+
+Do not introduce extra slogans.
+
+Do not change the couple's names.
+
+## Typography direction
+
+This final card must have much better typography than the current small text treatment.
+
+### Main heading: THANK YOU
+
+- Elegant serif typography.
+- Strong visual prominence.
+- Large enough to be immediately noticeable.
+- Proper letter spacing.
+- Navy-blue colour.
+- Refined weight.
+- Clean alignment.
+
+This must be the most prominent text.
+
+### Couple names: DHANASHREE & CHETAN
+
+- Refined serif typography.
+- Slightly smaller than the main heading.
+- Elegant letter spacing.
+- Clear visual separation from the heading.
+- Balanced spacing.
+
+### First message
+
+Your lovely wishes mean the world to us.
+
+- Readable body typography.
+- Proper line height.
+- Comfortable width.
+- Visually balanced.
+- No tiny text.
+
+### Final message
+
+Thank you for being part of our happiness.
+
+- Slightly softer visual emphasis.
+- Readable.
+- Properly spaced.
+- Visually connected to the first message.
+
+The text should look like a premium printed thank-you card.
+
+## Layout
+
+Use a clean white or very light background with a refined navy border or decorative detail.
+
+Possible details:
+- A fine double-line border.
+- Small refined corner decorations.
+- A subtle separator.
+- Minimal ornamental flourishes.
+- A restrained D&C monogram if it improves the composition.
+
+Do not overdecorate.
+
+The thank-you card should have enough breathing room.
+
+However, do not make it look empty.
+
+Use the available space intelligently.
+
+---
+
+# PART 9 — FINAL BUTTON POSITION AND BEHAVIOUR
+
+Once the thank-you card has finished appearing:
+
+The SEND WISHES button must sit directly below the card.
+
+It should be centred.
+
+There must be a clear, comfortable gap between the card and button.
+
+The final arrangement should look like:
+
+[ THANK-YOU CARD ]
+
+        [ SEND WISHES ]
+
+The button must remain visible.
+
+It must not:
+- Disappear.
+- Move again.
+- Become disabled unnecessarily.
+- Overlap the card.
+- Become hidden below the viewport.
+
+The final composition must fit properly on desktop and mobile.
+
+The button must remain in this final position until the guest interacts with it.
+
+---
+
+# PART 10 — WHATSAPP RECIPIENT SELECTION
+
+There are two permitted recipients:
+
+1. +91 93252 63646
+2. +91 83087 75496
+
+Do not add any other numbers.
+
+When the guest clicks SEND WISHES, show a clean recipient-selection interface.
+
+### Recipient interface
+
+Heading:
+
+Choose where to send your wishes
+
+Show two clear selectable options:
+
+- +91 93252 63646
+- +91 83087 75496
+
+Use readable text and clean white/navy styling.
+
+The selection interface should be simple and should not look like a complicated form.
+
+Each recipient must be clickable.
+
+### WhatsApp behaviour
+
+When a recipient is selected:
+
+- Open the corresponding direct WhatsApp conversation.
+- Use the correct international-format number without spaces or punctuation in the URL.
+- On desktop, use the WhatsApp Web handoff.
+- On mobile, allow WhatsApp app handoff where supported.
+- Prepopulate a polite message.
+
+The message should be appropriate for the engagement invitation.
+
+The generated greeting card must remain available.
+
+### Important technical limitation
+
+A standard WhatsApp direct-chat URL cannot automatically attach a locally generated PNG.
+
+Therefore:
+
+- Do not claim that the image has been sent.
+- Do not claim that the WhatsApp message has been sent.
+- Do not falsely display a successful-send confirmation.
+- Keep the generated card downloadable.
+- Keep native image sharing available as an optional alternative where supported.
+- Explain that the guest may need to attach the downloaded card manually when using the direct-chat method.
+
+The recipient-selection interface must not break the final thank-you composition.
+
+---
+
+# PART 11 — ANIMATION QUALITY AND STATE MANAGEMENT
+
+Implement the ending sequence as a controlled animation state machine.
+
+Suggested conceptual states:
+
+1. envelope-returning
+2. envelope-hidden
+3. whatsapp-button-intro
+4. button-moving-down
+5. thank-you-card-entering
+6. final-thank-you-visible
+7. recipient-selection
+8. whatsapp-handoff
+
+Use the project's existing animation approach if it is reliable.
+
+Do not introduce an unnecessary animation dependency.
+
+Avoid multiple competing timers.
+
+Make the transition sequence deterministic.
+
+Ensure:
+- The button does not appear twice.
+- The card does not appear twice.
+- The envelope does not reappear.
+- The thank-you screen does not restart unexpectedly.
+- Clicking the button cannot trigger multiple simultaneous WhatsApp actions.
+- Repeated clicks do not break the layout.
+
+Respect reduced-motion preferences.
+
+When reduced motion is enabled, show the same final composition without unnecessary movement.
+
+---
+
+# PART 12 — ACCESSIBILITY AND RESPONSIVENESS OF THE ENDING
+
+## Desktop
+
+- Keep the thank-you card centred.
+- Give it a sensible maximum width.
+- Keep the button directly underneath.
+- Maintain consistent spacing.
+- Avoid excessive vertical whitespace.
+- Keep all content visible.
+
+## Laptop
+
+Test:
+- 1280 × 720.
+- 1366 × 768.
+- 1440 × 900.
+
+Ensure the final card and button fit naturally.
+
+## Mobile
+
+Test:
+- 360px width.
+- 375px width.
+- 390px width.
+- 430px width.
+
+Ensure:
+- No horizontal scrolling.
+- Card remains within viewport.
+- Text does not clip.
+- Button is easy to tap.
+- The button remains below the card.
+- Animations do not push content outside the screen.
+
+Use responsive sizing rather than fixed desktop dimensions.
+
+---
+
+# PART 13 — PRESERVE THE EXISTING WEBSITE
+
+The following must continue working exactly as before unless a specific refinement above requires a change:
+
+- Initial invitation entrance.
+- Existing door animation.
+- Camera movement.
+- Foyer transition.
+- Invitation content.
+- Envelope opening.
+- Letter unfolding.
+- Guest name input.
+- Wishes input.
+- Greeting-card generation.
+- Card preview.
+- Editing wishes.
+- PNG download.
+- Envelope return animation.
+- Thank-you sequence.
+
+Do not remove existing functionality.
+
+Do not change the event details.
+
+Do not replace the original Ganpati image.
+
+Do not introduce backend requirements.
+
+Do not add paid APIs.
+
+Do not remove GitHub Pages compatibility.
+
+---
+
+# PART 14 — IMPLEMENTATION WORKFLOW
+
+Before making changes:
+
+1. Inspect the complete project.
+2. Identify the envelope component.
+3. Identify the card-generation component.
+4. Identify the current WhatsApp code.
+5. Identify the existing thank-you state.
+6. Identify the entrance artwork.
+7. Identify all relevant responsive styles.
+8. Understand how the image paths are currently resolved.
+9. Understand the existing animation state transitions.
+
+Then produce a short internal implementation plan and implement the changes.
+
+Do not ask the user to manually find and replace code snippets.
+
+Modify the actual files directly.
+
+Keep changes focused and organized.
+
+Avoid creating duplicate components that perform the same job.
+
+---
+
+# PART 15 — COMPLETE TESTING CHECKLIST
+
+Do not declare the project complete until all relevant tests have passed.
+
+### Existing invitation
+
+- [ ] Entrance opens correctly.
+- [ ] Door animation remains intact.
+- [ ] Foyer transition works.
+- [ ] Invitation details are correct.
+- [ ] Envelope opens correctly.
+- [ ] Letter animation works.
+- [ ] Guest can enter their name.
+- [ ] Guest can enter wishes.
+- [ ] Greeting card generates correctly.
+- [ ] Guest can edit wishes.
+- [ ] PNG download works.
+
+### New final sequence
+
+- [ ] Envelope return animation finishes.
+- [ ] Envelope disappears cleanly.
+- [ ] Only the SEND WISHES button appears.
+- [ ] Button stays alone briefly.
+- [ ] Button smoothly slides downward.
+- [ ] Thank-you card fades and rises into view.
+- [ ] Exact thank-you text is displayed.
+- [ ] Typography is attractive and readable.
+- [ ] Button ends directly below the card.
+- [ ] Button remains visible.
+- [ ] Recipient selection opens correctly.
+- [ ] First WhatsApp recipient works.
+- [ ] Second WhatsApp recipient works.
+- [ ] Message is prefilled correctly.
+- [ ] No false sent confirmation appears.
+
+### Visual and responsive testing
+
+- [ ] Ganpati artwork is larger.
+- [ ] Greeting card has improved composition.
+- [ ] Typography is larger and consistent.
+- [ ] Laptop cards are aligned correctly.
+- [ ] Desktop layout works.
+- [ ] Mobile layout works.
+- [ ] No horizontal overflow.
+- [ ] No text clipping.
+- [ ] No animation overlap.
+- [ ] Reduced-motion behaviour is acceptable.
+
+### Deployment
+
+- [ ] Production build succeeds.
+- [ ] No missing assets.
+- [ ] No broken image URLs.
+- [ ] GitHub Pages base path remains correct.
+- [ ] Production output includes all required images.
+
+---
+
+# FINAL DESIGN AND EXPERIENCE EXPECTATION
+
+The website should feel like a complete, carefully designed engagement experience.
+
+The entrance should look like a beautiful but realistic Indian banquet hall.
+
+The invitation should feel personal and refined.
+
+The Ganpati artwork should have greater presence.
+
+The greeting card should look like professional wedding stationery.
+
+The typography should be significantly more readable.
+
+The laptop layout should feel properly designed rather than squeezed into a mobile layout.
+
+And the ending must be especially memorable:
+
+The envelope disappears.
+
+A single SEND WISHES button appears.
+
+It pauses.
+
+It gracefully slides downward.
+
+The final thank-you card emerges above it.
+
+The exact message appears beautifully:
+
+THANK YOU
+
+DHANASHREE & CHETAN
+
+Your lovely wishes mean the world to us.
+
+Thank you for being part of our happiness.
+
+The SEND WISHES button remains directly below the card.
+
+The guest can then choose either of the two specified WhatsApp recipients.
+
+This final moment should feel warm, elegant, emotional and complete.
+
+Implement this carefully in the existing project. Preserve what already works, improve what needs improvement, and verify the entire experience before declaring completion.

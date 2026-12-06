@@ -33,7 +33,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </h1>
 
           <p className="font-editorial-serif italic text-lg sm:text-2xl lg:text-[1.65rem] text-[#D5E1F0] mb-5 sm:mb-6">
-            Engagement Party
+            Engagement
           </p>
 
           <div className="w-16 h-px bg-[#416A9E] mb-5 sm:mb-6" aria-hidden="true" />
@@ -56,7 +56,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <span>Explore Invitation</span>
               <ArrowDown className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
             </ActionButton>
-
             <ActionButton
               variant="outlineWhite"
               onClick={onJumpToWishes}

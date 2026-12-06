@@ -1,6 +1,7 @@
 import React from 'react';
+import { INVITATION_CONTENT } from '../data/invitation';
 import { GreetingFlowState } from '../utils/greetingState';
-import { WaxSealCrest } from './FloralOrnaments';
+import { EnvelopeBotanicalSpray, WaxSealCrest } from './FloralOrnaments';
 
 interface InteractiveEnvelopeProps {
   flowState: GreetingFlowState;
@@ -13,12 +14,6 @@ interface InteractiveEnvelopeProps {
   pocketCardRef: React.RefObject<HTMLDivElement | null>;
 }
 
-/**
- * Single physical European wedding stationery envelope (~1.615:1 landscape ratio).
- * Remains mounted across the entire lifecycle so the exact same envelope opens,
- * reveals the unfolded stationery sheet, stays present during card preview,
- * receives the returning personalised 4:5 card behind its front pocket, and seals shut.
- */
 export const InteractiveEnvelope: React.FC<InteractiveEnvelopeProps> = ({
   flowState,
   onOpenEnvelope,
@@ -71,7 +66,7 @@ export const InteractiveEnvelope: React.FC<InteractiveEnvelopeProps> = ({
           />
         </div>
 
-        {/* Layer 5 -> 30: Hinged Deep Navy Flap (transformOrigin at top rear edge) */}
+        {/* Layer 5 -> 30: Hinged Deep Navy Flap */}
         <div
           ref={topFlapRef}
           style={{ transformOrigin: 'top center', zIndex: isClosed ? 30 : 5 }}
@@ -108,7 +103,7 @@ export const InteractiveEnvelope: React.FC<InteractiveEnvelopeProps> = ({
             </svg>
           </div>
 
-          {/* Inner Soft-Blue Flap Liner (Visible When Flap is Open Behind Body) */}
+          {/* Inner Soft-Blue Flap Liner */}
           <div
             style={{ transform: 'rotateX(180deg)' }}
             className="absolute inset-0 backface-hidden"
@@ -143,35 +138,73 @@ export const InteractiveEnvelope: React.FC<InteractiveEnvelopeProps> = ({
           </div>
         </div>
 
-        {/* Layer 10: Clipped Interior Pocket Channel (allows upward emergence/insertion while clipping bottom cleanly) */}
+        {/* Layer 10: Clipped Interior Pocket Channel */}
         <div
           style={{ clipPath: 'inset(-1500px -600px 0px -600px)' }}
           className="absolute inset-0 z-10 pointer-events-none"
         >
-          {/* Emerging Folded White Letter (used in ENVELOPE_OPENING & LETTER_VISIBLE) */}
+          {/* Emerging Correspondence Stationery Letter (Card 2) with Distinct Top-Right & Bottom-Left Floral Sprays */}
           <div
             ref={emergingLetterRef}
             style={{
               opacity: showPocketLetter ? 1 : 0,
               transformOrigin: 'bottom center',
             }}
-            className="absolute left-1/2 bottom-[7%] -translate-x-1/2 w-[84%] h-[82%] stationery-paper border-[1.25px] border-[#102D55] px-4 py-4 sm:px-6 sm:py-5 shadow-md flex flex-col items-center justify-center preserve-3d"
+            className="absolute left-1/2 bottom-[7%] -translate-x-1/2 w-[88%] h-[88%] bg-[#ECF3FB] border-[1.5px] border-[#102D55] p-2 sm:p-2.5 shadow-2xl flex flex-col items-center justify-between text-center preserve-3d overflow-hidden rounded-[12px]"
             aria-hidden="true"
           >
-            <div className="w-full h-full border border-[#24528A]/25 px-3 py-3 flex flex-col items-center justify-center text-center">
-              <span className="font-ui-sans text-[8px] sm:text-[9px] font-semibold tracking-[0.26em] text-[#24528A] uppercase">
-                A MESSAGE FOR
-              </span>
-              <span className="font-display-serif italic text-base sm:text-xl font-semibold text-[#102D55] mt-1">
-                Dhanashree &amp; Chetan
-              </span>
-              <span className="w-10 h-px bg-[#102D55]/30 my-2.5" />
-              <span className="w-4/5 h-1.5 rounded-full bg-[#EAF0F8] mb-1.5" />
-              <span className="w-3/5 h-1.5 rounded-full bg-[#EAF0F8]" />
+            <div className="relative z-10 w-full h-full bg-white stationery-paper rounded-[8px] border border-[#24528A]/45 px-2.5 py-2 flex flex-col items-center justify-between text-center overflow-hidden">
+              {/* Subtle inner correspondence dashed rule */}
+              <div className="pointer-events-none absolute inset-1.5 rounded-[5px] border border-dashed border-[#24528A]/25" />
+
+              {/* Lush Envelope Botanical Sprays: Top-Right and Bottom-Left (Opposite Diagonal from Card 1) */}
+              <EnvelopeBotanicalSpray className="pointer-events-none absolute -top-1.5 -right-1.5 w-18 h-18 sm:w-22 sm:h-22 opacity-95" />
+              <EnvelopeBotanicalSpray
+                flip
+                className="pointer-events-none absolute -bottom-1.5 -left-1.5 w-18 h-18 sm:w-22 sm:h-22 opacity-95"
+              />
+
+              {/* Original Ganpati Artwork at Top Centre */}
+              <img
+                src={INVITATION_CONTENT.ganpatiSrc}
+                alt="Lord Ganesha blessing illustration"
+                className="relative z-10 w-10 sm:w-12 h-auto object-contain mx-auto select-none"
+              />
+
+              {/* Sanskrit Blessing (+2pt) */}
+              <p className="relative z-10 font-devanagari text-[calc(9px+2pt)] sm:text-[calc(11px+2pt)] leading-tight font-medium text-[#102D55]">
+                {INVITATION_CONTENT.blessing}
+              </p>
+
+              {/* Couple Names (+2pt) */}
+              <div className="relative z-10 flex flex-col items-center leading-tight">
+                <span className="font-display-serif italic text-[calc(12px+2pt)] sm:text-[calc(14px+2pt)] font-semibold text-[#102D55] leading-tight">
+                  {INVITATION_CONTENT.bride}
+                </span>
+                <span className="font-display-serif italic text-[calc(11px+2pt)] text-[#24528A] leading-none">&amp;</span>
+                <span className="font-display-serif italic text-[calc(12px+2pt)] sm:text-[calc(14px+2pt)] font-semibold text-[#102D55] leading-tight">
+                  {INVITATION_CONTENT.groom}
+                </span>
+              </div>
+
+              {/* Occasion (+2pt) */}
+              <p className="relative z-10 font-ui-sans font-bold text-[calc(7px+2pt)] tracking-[0.18em] text-[#24528A] uppercase leading-tight">
+                {INVITATION_CONTENT.occasion}
+              </p>
+
+              {/* Date & Venue (+2pt) */}
+              <div className="relative z-10 leading-tight">
+                <p className="font-editorial-serif text-[calc(7.5px+2pt)] sm:text-[calc(9px+2pt)] tracking-[0.06em] text-[#102D55] uppercase">
+                  {INVITATION_CONTENT.dateLabel}
+                </p>
+                <p className="font-editorial-serif text-[calc(7px+2pt)] sm:text-[calc(8.5px+2pt)] text-[#416A9E]">
+                  {INVITATION_CONTENT.venueName}
+                </p>
+              </div>
             </div>
           </div>
 
-          {/* Returning Personalised 4:5 Card (used in CARD_RETURNING & ENVELOPE_CLOSING) */}
+          {/* Returning Personalised 4:5 Card */}
           <div
             ref={pocketCardRef}
             data-testid="returning-card-in-envelope"
@@ -186,7 +219,7 @@ export const InteractiveEnvelope: React.FC<InteractiveEnvelopeProps> = ({
           </div>
         </div>
 
-        {/* Layer 20: Crisp White Front Envelope Pocket (Left, Right, and Bottom Geometric Folds) */}
+        {/* Layer 20: Crisp White Front Envelope Pocket */}
         <div className="absolute inset-0 z-20 pointer-events-none overflow-hidden border-[1.25px] border-[#102D55] bg-transparent">
           <svg
             viewBox="0 0 420 260"
@@ -208,8 +241,6 @@ export const InteractiveEnvelope: React.FC<InteractiveEnvelopeProps> = ({
                 <stop offset="100%" stopColor="#EAF0F8" />
               </linearGradient>
             </defs>
-
-            {/* Left triangular fold */}
             <polygon
               points="0,0 210,136 0,260"
               fill="url(#leftFoldShade)"
@@ -217,7 +248,6 @@ export const InteractiveEnvelope: React.FC<InteractiveEnvelopeProps> = ({
               strokeWidth="0.95"
               strokeOpacity="0.82"
             />
-            {/* Right triangular fold */}
             <polygon
               points="420,0 210,136 420,260"
               fill="url(#rightFoldShade)"
@@ -225,14 +255,12 @@ export const InteractiveEnvelope: React.FC<InteractiveEnvelopeProps> = ({
               strokeWidth="0.95"
               strokeOpacity="0.82"
             />
-            {/* Bottom triangular fold with softly chamfered apex */}
             <path
               d="M 0,260 L 198,124 Q 210,116 222,124 L 420,260 Z"
               fill="url(#bottomFoldShade)"
               stroke="#102D55"
               strokeWidth="1.1"
             />
-            {/* Fine stationery inner margin line */}
             <rect
               x="9"
               y="9"
@@ -246,7 +274,7 @@ export const InteractiveEnvelope: React.FC<InteractiveEnvelopeProps> = ({
           </svg>
         </div>
 
-        {/* Layer 40: Small Refined Embossed Navy D&C Seal Centered on Flap Apex */}
+        {/* Layer 40: Small Refined Embossed Navy D&C Seal */}
         <div
           ref={waxSealRef}
           style={{ opacity: isClosed ? 1 : 0 }}
@@ -255,7 +283,7 @@ export const InteractiveEnvelope: React.FC<InteractiveEnvelopeProps> = ({
           <WaxSealCrest className="w-11 h-11 sm:w-12 sm:h-12 drop-shadow-[0_5px_12px_rgba(11,33,66,0.38)]" />
         </div>
 
-        {/* Interactive Click/Tap Overlay in Closed State */}
+        {/* Interactive Click/Tap Overlay */}
         {isClosed && (
           <button
             type="button"

@@ -69,15 +69,6 @@ export const OuterEntranceDoors: React.FC<OuterEntranceDoorsProps> = ({
           <div className="h-[4.5%] w-full bg-[#0B2142] border-t border-[#24528A]/55 shrink-0" />
         </div>
 
-        {/* Solid 10px 3D Door Edge Thickness */}
-        <div
-          style={{
-            transformOrigin: 'right center',
-            transform: 'rotateY(90deg)',
-          }}
-          className="absolute inset-y-0 right-0 w-[10px] bg-gradient-to-b from-[#24528A] via-[#102D55] to-[#0B2142] border-y border-[#D5E1F0]/45"
-        />
-
         {/* Back Face (when rotated past 90deg) */}
         <div
           style={{ transform: 'rotateY(180deg)' }}
@@ -143,15 +134,6 @@ export const OuterEntranceDoors: React.FC<OuterEntranceDoorsProps> = ({
           {/* Bottom threshold plinth rail */}
           <div className="h-[4.5%] w-full bg-[#0B2142] border-t border-[#24528A]/55 shrink-0" />
         </div>
-
-        {/* Solid 10px 3D Door Edge Thickness */}
-        <div
-          style={{
-            transformOrigin: 'left center',
-            transform: 'rotateY(-90deg)',
-          }}
-          className="absolute inset-y-0 left-0 w-[10px] bg-gradient-to-b from-[#24528A] via-[#102D55] to-[#0B2142] border-y border-[#D5E1F0]/45"
-        />
 
         {/* Back Face */}
         <div

@@ -1,52 +1,55 @@
 import React, { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import gsap from 'gsap';
-import {
-  ArrowRight,
-  Check,
-  Download,
-  MailOpen,
-  MessageCircle,
-  PencilLine,
-  RefreshCw,
-  RotateCcw,
-  Share2,
-} from 'lucide-react';
+import { MailCheck, MailOpen } from 'lucide-react';
 import { DESIGN_TOKENS } from '../theme/tokens';
 import {
   GeneratedGreetingCardResult,
   generatePersonalGreetingCardPng,
 } from '../utils/greetingCardCanvas';
-import { isEditableFormState, transitionGreetingState } from '../utils/greetingState';
-import {
-  buildGreetingFilename,
-  buildWhatsAppShareUrl,
-  detectIsMobileDevice,
-  formatGreetingShareText,
-  validateWishInput,
-  WishValidationErrors,
-} from '../utils/wishes';
+import { GreetingFlowState, isEditableFormState, transitionGreetingState } from '../utils/greetingState';
+import { validateWishInput, WishValidationErrors } from '../utils/wishes';
 import { InteractiveEnvelope } from './InteractiveEnvelope';
 import { PersonalGreetingCard } from './PersonalGreetingCard';
 import { PersonalGreetingForm } from './PersonalGreetingForm';
-import { ThankYouSection } from './ThankYouSection';
+import { CinematicThankYouSequence } from './CinematicThankYouSequence';
 import { ActionButton, RoundedSection } from './ui/Primitives';
+
+function getInitialFlowState(): GreetingFlowState {
+  if (typeof window === 'undefined') return 'ENVELOPE_CLOSED';
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('test') === 'thankyou' || params.get('state') === 'thankyou') {
+    return 'THANK_YOU';
+  }
+  return 'ENVELOPE_CLOSED';
+}
 
 interface WishesSectionProps {
   onThankYouShown?: (shown: boolean) => void;
 }
 
 export const WishesSection: React.FC<WishesSectionProps> = ({ onThankYouShown }) => {
-  const [flowState, dispatchFlow] = useReducer(transitionGreetingState, 'ENVELOPE_CLOSED');
-  const [guestName, setGuestName] = useState('');
-  const [wishes, setWishes] = useState('');
+  const [flowState, dispatchFlow] = useReducer(transitionGreetingState, undefined, getInitialFlowState);
+  const [guestName, setGuestName] = useState(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('test') === 'thankyou' || params.get('state') === 'thankyou') return 'Aanchal & Family';
+    }
+    return '';
+  });
+  const [wishes, setWishes] = useState(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('test') === 'thankyou' || params.get('state') === 'thankyou') {
+        return 'Wishing Dhanashree and Chetan a wonderful lifetime of love and joy together!';
+      }
+    }
+    return '';
+  });
   const [errors, setErrors] = useState<WishValidationErrors>({});
   const [generationError, setGenerationError] = useState<string | null>(null);
   const [generatedPngUrl, setGeneratedPngUrl] = useState<string | null>(null);
-  const [shareStatusMessage, setShareStatusMessage] = useState<string | null>(null);
-  const [canRetryNativeShare, setCanRetryNativeShare] = useState(false);
 
   const preparedCardRef = useRef<GeneratedGreetingCardResult | null>(null);
-  const sawExternalDepartureRef = useRef(false);
   const envelopeBoxRef = useRef<HTMLDivElement>(null);
   const topFlapRef = useRef<HTMLDivElement>(null);
   const waxSealRef = useRef<HTMLDivElement>(null);
@@ -84,65 +87,17 @@ export const WishesSection: React.FC<WishesSectionProps> = ({ onThankYouShown })
     onThankYouShownRef.current?.(flowState === 'THANK_YOU');
   }, [flowState]);
 
-  // Page Visibility + Window Focus return tracking when WhatsApp is opened externally
-  useEffect(() => {
-    if (flowState !== 'SHARE_INITIATED') {
-      sawExternalDepartureRef.current = false;
-      return;
-    }
-
-    const markDeparted = () => {
-      sawExternalDepartureRef.current = true;
-    };
-
-    const handleVisibilityChange = () => {
-      if (document.visibilityState === 'hidden') {
-        sawExternalDepartureRef.current = true;
-      } else if (document.visibilityState === 'visible' && sawExternalDepartureRef.current) {
-        sawExternalDepartureRef.current = false;
-        setShareStatusMessage(null);
-        dispatchFlow('VISIBILITY_RETURNED');
-      }
-    };
-
-    const handleWindowFocus = () => {
-      if (sawExternalDepartureRef.current) {
-        sawExternalDepartureRef.current = false;
-        setShareStatusMessage(null);
-        dispatchFlow('VISIBILITY_RETURNED');
-      }
-    };
-
-    window.addEventListener('blur', markDeparted);
-    window.addEventListener('focus', handleWindowFocus);
-    document.addEventListener('visibilitychange', handleVisibilityChange);
-
-    return () => {
-      window.removeEventListener('blur', markDeparted);
-      window.removeEventListener('focus', handleWindowFocus);
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
-    };
-  }, [flowState]);
-
   const isOpeningSequenceActive =
     flowState === 'ENVELOPE_OPENING' || flowState === 'LETTER_VISIBLE';
   const isReturningSequenceActive =
     flowState === 'CARD_RETURNING' || flowState === 'ENVELOPE_CLOSING';
-  const isFallbackOrCancelled =
-    flowState === 'SHARING_FALLBACK' ||
-    flowState === 'SHARE_CANCELLED' ||
-    flowState === 'SHARE_INITIATED';
 
   // Ensure open flap rests visually behind body whenever in open stationary states
   useEffect(() => {
     if (
       flowState === 'FORM_EDITING' ||
       flowState === 'GENERATING_CARD' ||
-      flowState === 'CARD_PREVIEW' ||
-      flowState === 'SHARING' ||
-      flowState === 'SHARE_INITIATED' ||
-      flowState === 'SHARE_CANCELLED' ||
-      flowState === 'SHARING_FALLBACK'
+      flowState === 'CARD_PREVIEW'
     ) {
       if (topFlapRef.current) {
         gsap.set(topFlapRef.current, { rotateX: 180, zIndex: 5 });
@@ -405,21 +360,6 @@ export const WishesSection: React.FC<WishesSectionProps> = ({ onThankYouShown })
     }
   };
 
-  const triggerPngDownload = (card: GeneratedGreetingCardResult): boolean => {
-    try {
-      const link = document.createElement('a');
-      link.href = card.previewUrl;
-      link.download = card.filename || buildGreetingFilename(guestName);
-      link.style.display = 'none';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      return true;
-    } catch {
-      return false;
-    }
-  };
-
   const handleCreateGreetingCard = async (e: React.FormEvent) => {
     e.preventDefault();
     if (flowState !== 'FORM_EDITING') return;
@@ -432,8 +372,6 @@ export const WishesSection: React.FC<WishesSectionProps> = ({ onThankYouShown })
 
     setErrors({});
     setGenerationError(null);
-    setShareStatusMessage(null);
-    setCanRetryNativeShare(false);
     dispatchFlow('SUBMIT_VALID');
 
     const result = await renderCanvasCard();
@@ -446,146 +384,12 @@ export const WishesSection: React.FC<WishesSectionProps> = ({ onThankYouShown })
     dispatchFlow('CARD_GENERATED');
   };
 
-  const handleRegenerateCard = async () => {
-    if (
-      flowState !== 'CARD_PREVIEW' &&
-      flowState !== 'SHARING_FALLBACK' &&
-      flowState !== 'SHARE_CANCELLED'
-    ) {
-      return;
-    }
-    setShareStatusMessage(null);
-    setCanRetryNativeShare(false);
-    dispatchFlow('REGENERATE_CARD');
-
-    const result = await renderCanvasCard();
-    if (!result) {
-      setGenerationError('We could not regenerate your greeting card PNG. Please check your message and try again.');
-      dispatchFlow('CARD_FAILED');
-      return;
-    }
-
-    setShareStatusMessage('A fresh 1080 × 1350 PNG greeting card has been rendered.');
-    dispatchFlow('CARD_GENERATED');
-  };
-
-  const handleEditWishes = () => {
-    setShareStatusMessage(null);
-    setCanRetryNativeShare(false);
-    invalidatePreparedCard();
-    dispatchFlow('EDIT_WISHES');
-  };
-
-  const handleDownloadCard = async () => {
-    const card = preparedCardRef.current ?? (await renderCanvasCard());
-    if (!card) {
-      setShareStatusMessage('Could not prepare your greeting card PNG. Please tap Regenerate Card.');
-      return;
-    }
-
-    const downloaded = triggerPngDownload(card);
-    setShareStatusMessage(
-      downloaded
-        ? 'Your 1080 × 1350 greeting card PNG has been downloaded. Attach it inside WhatsApp to share.'
-        : 'Download was blocked by browser settings. You can long-press or right-click the card image above to save it.',
-    );
-  };
-
-  const handleSendGreeting = async () => {
-    const card = preparedCardRef.current;
-    const file = card?.file ?? null;
-
-    const canUseNativeFileShare = Boolean(
-      file &&
-        typeof navigator !== 'undefined' &&
-        typeof navigator.share === 'function' &&
-        typeof navigator.canShare === 'function' &&
-        navigator.canShare({ files: [file] }),
-    );
-
-    if (!canUseNativeFileShare || !card || !file) {
-      setCanRetryNativeShare(false);
-      const autoSaved = card ? triggerPngDownload(card) : false;
-      setShareStatusMessage(
-        autoSaved
-          ? 'Your greeting card PNG has been saved to your device. Tap Open WhatsApp below and attach the downloaded image manually, then return here to seal your envelope.'
-          : 'Direct file sharing is not supported in this browser. Tap Download Card below, attach it inside WhatsApp, then return here to seal your envelope.',
-      );
-      dispatchFlow('NATIVE_SHARE_UNSUPPORTED');
-      return;
-    }
-
-    // Invoke navigator.share synchronously inside the click gesture before awaiting
-    setShareStatusMessage(null);
-    setCanRetryNativeShare(true);
-
-    let sharePromise: Promise<void>;
-    try {
-      sharePromise = navigator.share({
-        title: 'My wishes for Dhanashree & Chetan',
-        text: formatGreetingShareText(),
-        files: [file],
-      });
-    } catch (err) {
-      if (err instanceof Error && err.name === 'AbortError') {
-        setShareStatusMessage(
-          'Sharing was cancelled. Your greeting card remains ready below to retry, download, or send via WhatsApp.',
-        );
-        dispatchFlow('SHARE_CANCELLED');
-      } else {
-        const autoSaved = triggerPngDownload(card);
-        setShareStatusMessage(
-          autoSaved
-            ? 'Your greeting card PNG has been downloaded. Open WhatsApp below and attach it manually.'
-            : 'Could not open the share sheet. Download your greeting card below and attach it in WhatsApp.',
-        );
-        dispatchFlow('NATIVE_SHARE_UNSUPPORTED');
-      }
-      return;
-    }
-
-    dispatchFlow('START_NATIVE_SHARE');
-
-    try {
-      await sharePromise;
-      setShareStatusMessage(null);
-      dispatchFlow('SHARE_COMPLETED');
-    } catch (err) {
-      if (err instanceof Error && err.name === 'AbortError') {
-        setShareStatusMessage(
-          'Sharing was cancelled. Your greeting card remains ready below to retry, download, or open in WhatsApp.',
-        );
-        dispatchFlow('SHARE_CANCELLED');
-      } else {
-        setShareStatusMessage(
-          'Could not complete native sharing. Please download the greeting card below and attach it in WhatsApp.',
-        );
-        dispatchFlow('NATIVE_SHARE_UNSUPPORTED');
-      }
-    }
-  };
-
-  const handleOpenExternalWhatsApp = () => {
-    sawExternalDepartureRef.current = false;
-    setShareStatusMessage(
-      'WhatsApp has been opened with your message. Please attach your greeting card PNG there — your envelope will seal automatically when you return, or tap Continue below.',
-    );
-    dispatchFlow('OPEN_EXTERNAL_WHATSAPP');
-  };
-
-  const handleContinueToSeal = () => {
-    setShareStatusMessage(null);
+  const handleCloseEnvelope = () => {
     dispatchFlow('START_RETURN_TO_ENVELOPE');
   };
 
-  const isMobileDevice = detectIsMobileDevice();
-  const whatsAppUrl = buildWhatsAppShareUrl(guestName, wishes, isMobileDevice);
   const showForm = isEditableFormState(flowState);
-  const showPreview =
-    flowState === 'CARD_PREVIEW' ||
-    flowState === 'SHARING' ||
-    isFallbackOrCancelled ||
-    isReturningSequenceActive;
+  const showPreview = flowState === 'CARD_PREVIEW' || isReturningSequenceActive;
 
   // Reveal final Thank-You message ONLY after the complete envelope sending animation finishes
   if (flowState === 'THANK_YOU') {
@@ -598,7 +402,7 @@ export const WishesSection: React.FC<WishesSectionProps> = ({ onThankYouShown })
         <h2 id="wishes-heading" className="sr-only">
           Thank you for your wishes
         </h2>
-        <ThankYouSection embedded />
+        <CinematicThankYouSequence guestName={guestName || 'Aanchal & Family'} wishes={wishes || 'Wishing Dhanashree and Chetan a wonderful lifetime of love and joy!'} />
       </section>
     );
   }
@@ -625,12 +429,8 @@ export const WishesSection: React.FC<WishesSectionProps> = ({ onThankYouShown })
             <p className="mt-2 font-editorial-serif italic text-base sm:text-lg text-[#EAF0F8]">
               {isOpeningSequenceActive && 'Unsealing your stationery envelope…'}
               {showForm && 'Write your personal message on the correspondence sheet below.'}
-              {(flowState === 'CARD_PREVIEW' || flowState === 'SHARING') &&
-                'Inspect your personalised greeting card PNG before sharing or sealing.'}
-              {flowState === 'SHARE_CANCELLED' &&
-                'Sharing was cancelled — your card remains ready below.'}
-              {(flowState === 'SHARING_FALLBACK' || flowState === 'SHARE_INITIATED') &&
-                'Attach your greeting card PNG in WhatsApp, then return to seal the envelope.'}
+              {flowState === 'CARD_PREVIEW' &&
+                'Your personalised greeting card is ready — close the envelope to seal your wishes.'}
               {isReturningSequenceActive &&
                 'Placing your personalised greeting card back into the envelope…'}
             </p>
@@ -735,175 +535,33 @@ export const WishesSection: React.FC<WishesSectionProps> = ({ onThankYouShown })
             />
           </div>
 
-          {/* Closed State Caption & Accessible Open CTA Directly Below Closed Envelope */}
+          {/* Single Horizontally Centred Entry CTA Directly Below Closed Envelope */}
           {flowState === 'ENVELOPE_CLOSED' && (
-            <div className="mt-7 sm:mt-8 flex flex-col items-center text-center">
-              <p className="font-editorial-serif italic text-base sm:text-lg text-[#102D55] mb-5">
-                A little message can make a beautiful memory.
-              </p>
-              <ActionButton
-                variant="navy"
+            <div className="mt-7 sm:mt-8 w-full flex justify-center">
+              <button
+                type="button"
                 onClick={handleOpenEnvelope}
-                className="min-h-[46px]"
+                data-testid="pack-your-wishes-button"
+                className="inline-flex items-center justify-center gap-2.5 min-h-[48px] px-8 sm:px-10 py-3 rounded-[12px] bg-white hover:bg-[#EAF0F8] text-[#102D55] border-[1.5px] border-[#102D55] shadow-[0_12px_28px_-14px_rgba(11,33,66,0.28)] hover:shadow-[0_16px_32px_-14px_rgba(11,33,66,0.36)] hover:-translate-y-0.5 font-ui-sans text-xs sm:text-[13px] font-semibold tracking-[0.22em] uppercase transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#102D55] whitespace-nowrap"
               >
-                <MailOpen className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                <span>OPEN ENVELOPE</span>
-              </ActionButton>
+                <MailOpen className="w-4 h-4 shrink-0 text-[#24528A]" strokeWidth={1.75} aria-hidden="true" />
+                <span>Open Envelope</span>
+              </button>
             </div>
           )}
 
-          {/* Card Preview Controls: EDIT WISHES, REGENERATE CARD, DOWNLOAD CARD, SEND GREETING */}
-          {(flowState === 'CARD_PREVIEW' || flowState === 'SHARING') && (
-            <div className="w-full max-w-[480px] mt-6 sm:mt-7 flex flex-col items-center gap-3 relative z-30">
+          {/* Card Preview Primary Control: CLOSE ENVELOPE */}
+          {flowState === 'CARD_PREVIEW' && (
+            <div className="w-full max-w-[460px] mt-6 sm:mt-7 flex flex-col items-center relative z-30">
               <ActionButton
                 variant="navy"
-                onClick={handleSendGreeting}
-                disabled={flowState === 'SHARING'}
+                onClick={handleCloseEnvelope}
+                data-testid="close-envelope-button"
                 className="w-full min-h-[48px]"
               >
-                <Share2 className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                <span>{flowState === 'SHARING' ? 'OPENING SHARE…' : 'SEND GREETING'}</span>
+                <MailCheck className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                <span>CLOSE ENVELOPE</span>
               </ActionButton>
-
-              <div className="w-full grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                <ActionButton
-                  variant="outlineNavy"
-                  onClick={handleEditWishes}
-                  disabled={flowState === 'SHARING'}
-                  className="w-full min-h-[44px] px-3 sm:whitespace-nowrap"
-                >
-                  <PencilLine className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                  <span>EDIT WISHES</span>
-                </ActionButton>
-
-                <ActionButton
-                  variant="outlineNavy"
-                  onClick={handleRegenerateCard}
-                  disabled={flowState === 'SHARING'}
-                  className="w-full min-h-[44px] px-3 sm:whitespace-nowrap"
-                >
-                  <RefreshCw className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                  <span>REGENERATE CARD</span>
-                </ActionButton>
-
-                <ActionButton
-                  variant="white"
-                  onClick={handleDownloadCard}
-                  disabled={flowState === 'SHARING'}
-                  className="w-full min-h-[44px] px-3 border border-[#102D55]/25 sm:whitespace-nowrap"
-                >
-                  <Download className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                  <span>DOWNLOAD CARD</span>
-                </ActionButton>
-              </div>
-
-              {shareStatusMessage && (
-                <p
-                  role="status"
-                  className={`mt-1 w-full flex items-center gap-2 font-ui-sans text-xs text-[#102D55] bg-white border border-[#102D55]/25 ${DESIGN_TOKENS.radii.control} px-4 py-2.5`}
-                >
-                  <Check className="w-3.5 h-3.5 text-[#24528A] shrink-0" strokeWidth={2} aria-hidden="true" />
-                  <span>{shareStatusMessage}</span>
-                </p>
-              )}
-            </div>
-          )}
-
-          {/* Device-Aware WhatsApp Fallback / Cancelled / Return-Listening Controls */}
-          {isFallbackOrCancelled && (
-            <div
-              data-testid="sharing-fallback-panel"
-              className={`w-full max-w-[490px] mt-6 sm:mt-7 ${DESIGN_TOKENS.radii.panel} bg-white border border-[#102D55]/25 p-5 sm:p-7 ${DESIGN_TOKENS.shadows.panel} relative z-30`}
-            >
-              {shareStatusMessage && (
-                <p
-                  role="status"
-                  className={`mb-5 font-ui-sans text-xs sm:text-sm text-[#102D55] leading-relaxed bg-[#EAF0F8] border border-[#24528A]/20 ${DESIGN_TOKENS.radii.control} px-4 py-3`}
-                >
-                  {shareStatusMessage}
-                </p>
-              )}
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <a
-                  href={whatsAppUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={handleOpenExternalWhatsApp}
-                  data-testid="open-whatsapp-link"
-                  className={`sm:col-span-2 w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-4 py-3 ${DESIGN_TOKENS.radii.control} bg-[#0B2142] text-white font-ui-sans text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#102D55] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#102D55] transition-colors text-center`}
-                >
-                  <MessageCircle className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                  <span>OPEN WHATSAPP</span>
-                </a>
-
-                <ActionButton
-                  variant="outlineNavy"
-                  onClick={handleDownloadCard}
-                  className="w-full min-h-[46px]"
-                >
-                  <Download className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                  <span>DOWNLOAD CARD</span>
-                </ActionButton>
-
-                {canRetryNativeShare ? (
-                  <ActionButton
-                    variant="outlineNavy"
-                    onClick={handleSendGreeting}
-                    className="w-full min-h-[46px]"
-                  >
-                    <RotateCcw className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                    <span>RETRY SHARE</span>
-                  </ActionButton>
-                ) : (
-                  <ActionButton
-                    variant="outlineNavy"
-                    onClick={handleRegenerateCard}
-                    className="w-full min-h-[46px]"
-                  >
-                    <RefreshCw className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                    <span>REGENERATE CARD</span>
-                  </ActionButton>
-                )}
-
-                <ActionButton
-                  variant="navy"
-                  onClick={handleContinueToSeal}
-                  data-testid="continue-seal-button"
-                  className="sm:col-span-2 w-full min-h-[46px] bg-[#24528A] hover:bg-[#102D55]"
-                >
-                  <ArrowRight className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                  <span>CONTINUE</span>
-                </ActionButton>
-              </div>
-
-              <p className="mt-4 font-ui-sans text-[11px] text-[#416A9E] text-center leading-relaxed">
-                {isMobileDevice
-                  ? 'WhatsApp mobile pre-fills your text; attach your downloaded 1080 × 1350 PNG greeting card in WhatsApp, then return here.'
-                  : 'WhatsApp Web opens in a new tab with your message; attach your downloaded 1080 × 1350 PNG greeting card inside WhatsApp Web, then return here or tap Continue.'}
-              </p>
-
-              <div className="mt-4 flex flex-wrap items-center justify-center gap-5">
-                <button
-                  type="button"
-                  onClick={handleEditWishes}
-                  className="inline-flex items-center gap-2 min-h-[44px] px-3 font-ui-sans text-xs font-semibold tracking-[0.16em] text-[#24528A] hover:text-[#102D55] uppercase underline underline-offset-4 cursor-pointer rounded-[8px]"
-                >
-                  <PencilLine className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                  <span>EDIT WISHES</span>
-                </button>
-
-                {canRetryNativeShare && (
-                  <button
-                    type="button"
-                    onClick={handleRegenerateCard}
-                    className="inline-flex items-center gap-2 min-h-[44px] px-3 font-ui-sans text-xs font-semibold tracking-[0.16em] text-[#24528A] hover:text-[#102D55] uppercase underline underline-offset-4 cursor-pointer rounded-[8px]"
-                  >
-                    <RefreshCw className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                    <span>REGENERATE CARD</span>
-                  </button>
-                )}
-              </div>
             </div>
           )}
         </div>

@@ -1,0 +1,1249 @@
+# MASTER IMPLEMENTATION PROMPT — COMPLETE VISUAL REGENERATION, ART DIRECTION, ASSET CREATION AND INTERACTION REFINEMENT
+## DHANASHREE & CHETAN — PREMIUM BLUE-AND-WHITE DIGITAL ENGAGEMENT INVITATION
+
+You are working on an existing digital engagement invitation website for Dhanashree and Chetan.
+
+I want you to perform a comprehensive visual and functional refinement of the entire experience.
+
+The current result is not achieving the desired visual quality. Some elements look overly luxurious, some designs look generic, the physical relationship between the invitation card and envelope is not sufficiently convincing, and the overall visual composition needs much more careful art direction.
+
+**I do not want superficial modifications. I want you to properly design, generate, implement, integrate, and verify the complete experience.**
+
+This is an implementation task, not a brainstorming task.
+
+You must inspect the existing project, understand its architecture, create the necessary new visual assets, modify the actual source files, and test the resulting application.
+
+Do not create a new unrelated website.
+
+Do not replace the existing project with a generic template.
+
+Do not merely describe what you would do.
+
+Do not report that something is implemented simply because you created a component for it.
+
+The actual running website must visibly reflect every implemented change.
+
+---
+
+# PART 1 — UNDERSTAND THE PROJECT BEFORE CHANGING IT
+
+Before modifying anything, inspect the complete existing application.
+
+Understand:
+
+- The main application entry point.
+- The existing component hierarchy.
+- The entrance environment.
+- The exterior artwork.
+- The double-door components.
+- The foyer artwork.
+- The camera movement and transition.
+- The invitation card component.
+- The envelope component.
+- The letter-opening animation.
+- The guest-wishes form.
+- The generated greeting-card preview.
+- The PNG-generation utility.
+- The existing download functionality.
+- The final thank-you sequence.
+- The WhatsApp recipient selection.
+- The responsive styling.
+- The image-loading and asset-path configuration.
+
+Trace the real execution flow.
+
+Identify which components are actually rendered and which are unused.
+
+Identify existing animation states and how they communicate with one another.
+
+Do not create duplicate parallel components or competing animation systems.
+
+Preserve the existing architecture wherever practical.
+
+If a component needs to be replaced or substantially redesigned, do so properly and integrate it into the actual application.
+
+## Project preservation
+
+The project uses Vite and GitHub Pages.
+
+Preserve:
+
+- Existing repository.
+- Existing project structure.
+- Existing deployment workflow.
+- Existing base URL.
+- Existing package configuration.
+- Existing working functionality.
+
+The current public website is:
+
+https://pranavwadekar30-arch.github.io/dhanashree-chetan-invitation/
+
+Use the existing `import.meta.env.BASE_URL` asset-path approach wherever applicable.
+
+Do not introduce root-relative asset paths that break GitHub Pages.
+
+Do not introduce unnecessary paid services or backend dependencies.
+
+---
+
+# PART 2 — COMPLETE VISUAL ART DIRECTION
+
+The entire invitation must feel like a cohesive, professionally art-directed digital wedding stationery experience.
+
+The experience should combine:
+
+1. A realistic Indian banquet-hall entrance.
+2. A believable double-door opening.
+3. A matching interior foyer.
+4. A beautiful physical invitation card.
+5. A matching envelope.
+6. A guest-created greeting card.
+7. A matching thank-you card.
+8. A clean WhatsApp interaction.
+
+Every element should feel like it belongs to the same visual identity.
+
+## 2.1 Primary colour palette
+
+Use a carefully controlled blue-and-white palette.
+
+<escape>Primary navy:</escape> #142B52
+
+<escape>Deep blue:</escape> #1C3F73
+
+<escape>Royal blue:</escape> #315FA5
+
+<escape>Medium blue:</escape> #5F83BC
+
+<escape>Soft blue:</escape> #EAF1FA
+
+<escape>Very light blue:</escape> #F5F8FD
+
+<escape>White:</escape> #FFFFFF
+
+These are starting colour references. You may refine the shades slightly to achieve better visual harmony.
+
+The most important requirements:
+
+- White must remain the dominant stationery background.
+- Navy must provide contrast and visual structure.
+- Royal blue should provide character.
+- Light blue should be used for subtle backgrounds and decorative details.
+- Avoid making the entire design dark blue.
+- Avoid using too many shades without a purpose.
+
+## 2.2 Overall visual personality
+
+The design should be:
+
+- Elegant.
+- Clean.
+- Contemporary.
+- Warm.
+- Refined.
+- Balanced.
+- Sophisticated.
+- Approachable.
+- Professionally finished.
+
+It should resemble a premium printed engagement invitation adapted into an interactive digital experience.
+
+It should not resemble a luxury hotel website, palace advertisement, gaming interface, generic AI landing page, or ordinary form-based website.
+
+## 2.3 Decorative language
+
+Use a consistent decorative system throughout the experience.
+
+Possible details:
+
+- Fine botanical line illustrations.
+- Delicate floral outlines.
+- Symmetrical ornamental dividers.
+- Fine geometric borders.
+- Small corner flourishes.
+- Elegant curved line patterns.
+- Subtle radial motifs.
+- Refined monogram treatments.
+- Fine blue framing lines.
+
+Do not add all of these everywhere.
+
+Choose a small, consistent set and apply it thoughtfully.
+
+The decorative elements should make the invitation feel designed, not cluttered.
+
+Avoid random icons, unnecessary illustrations, oversized patterns, and excessive decoration.
+
+---
+
+# PART 3 — REGENERATE THE BANQUET-HALL EXTERIOR
+
+The current exterior is too luxurious.
+
+I want a realistic, moderately premium Indian commercial banquet hall.
+
+This is a very important distinction.
+
+The venue should look like a well-maintained banquet hall in Pune that a family would realistically book for an engagement or wedding celebration.
+
+It should be attractive and welcoming without looking extravagant.
+
+## 3.1 Architectural direction
+
+Generate an appropriate commercial building facade with:
+
+- Realistic Indian urban architectural proportions.
+- A practical entrance.
+- A modest canopy.
+- A clearly visible double-door entrance.
+- Clean exterior walls.
+- Tasteful architectural detailing.
+- Realistic flooring and approach area.
+- Subtle warm-neutral architectural lighting.
+- A believable building entrance.
+
+The entrance should look substantial enough for an event venue, but not monumental.
+
+Use simple, tasteful architectural details.
+
+## 3.2 What to avoid
+
+Do not generate:
+
+- Palace architecture.
+- Royal mansions.
+- Mughal-style monuments.
+- Giant decorative columns.
+- Huge staircases.
+- Five-star hotel entrances.
+- Fantasy wedding venues.
+- Excessive marble.
+- Excessive gold.
+- Enormous chandeliers.
+- Giant ornate arches.
+- Unrealistic luxury architecture.
+
+Do not make the building look cheap, unfinished, abandoned, or poorly maintained either.
+
+The target is:
+
+**A clean, welcoming, realistically proportioned, moderately premium Indian banquet hall.**
+
+## 3.3 Exterior composition
+
+The camera should face the entrance.
+
+The double doors must be the main architectural focal point.
+
+The image must provide:
+
+- Enough visible facade around the doors.
+- Enough space for both doors to open.
+- Correct perspective.
+- A natural camera approach path.
+- Appropriate depth.
+- No foreground objects blocking the entrance.
+
+Do not include random people.
+
+Do not invent signage or venue names.
+
+Do not add text, logos, or watermarks.
+
+## 3.4 Asset-generation requirement
+
+If the existing exterior artwork cannot achieve this result, generate a completely new suitable asset.
+
+Do not simply recolour the existing luxury exterior.
+
+Do not stretch an unrelated photograph.
+
+Generate a visually coherent image suitable for the current entrance animation system.
+
+Use the appropriate landscape aspect ratio required by the actual component.
+
+---
+
+# PART 4 — REGENERATE THE INTERIOR FOYER
+
+The interior must visually belong to the same building as the exterior.
+
+It must not look like a completely different hotel.
+
+## 4.1 Interior appearance
+
+Create a believable commercial banquet-hall foyer with:
+
+- Clean practical flooring.
+- Moderate ceiling height.
+- Tasteful ceiling lights.
+- Simple wall detailing.
+- Subtle blue-compatible interior accents.
+- A welcoming lobby.
+- A visible inner doorway.
+- Realistic perspective and proportions.
+
+The space can be elegant, but it should not be extravagant.
+
+Avoid palace interiors, huge chandeliers, excessive gold, giant marble pillars, fantasy architecture, and overly ornate walls.
+
+## 4.2 Architectural continuity
+
+The exterior and interior must feel connected.
+
+Maintain consistency in:
+
+- Architectural language.
+- Materials.
+- Lighting direction.
+- Door style.
+- Wall proportions.
+- Colour temperature.
+- General building character.
+
+The inner door should be positioned in a way that makes the camera movement believable.
+
+Do not create two unrelated environments and transition between them with an obvious visual mismatch.
+
+## 4.3 Interior composition
+
+The camera should have a clear path into the foyer.
+
+The inner doorway must be visible.
+
+The image should provide sufficient depth for the camera to move forward without revealing strange perspective distortions.
+
+If the application uses separate foreground and background layers, understand that structure before replacing anything.
+
+Generate assets suitable for the actual rendering architecture.
+
+---
+
+# PART 5 — DOUBLE-DOOR OPENING AND CAMERA JOURNEY
+
+The entrance contains two doors.
+
+The opening animation must feel like a real person entering a banquet hall.
+
+## 5.1 Starting composition
+
+The initial view must show:
+
+- The exterior environment.
+- Both entrance doors.
+- The surrounding building facade.
+- The approach area.
+
+Both doors must be clearly identifiable.
+
+They must not look like one single door split incorrectly.
+
+## 5.2 Door movement
+
+The two doors should open naturally.
+
+The movement must:
+
+- Feel physically believable.
+- Have appropriate pivot points.
+- Use correct opening directions.
+- Preserve realistic proportions.
+- Avoid intersecting or clipping.
+- Avoid unnatural sliding if the existing artwork represents hinged doors.
+
+The two doors should open as a coordinated pair.
+
+## 5.3 Camera movement
+
+After the doors begin opening:
+
+1. Camera starts moving forward.
+2. Camera approaches the doors.
+3. Camera passes through the exterior entrance.
+4. Camera moves farther into the building.
+5. Camera enters the foyer.
+6. Camera continues towards the inner doorway.
+7. Camera finishes closer to the inner door.
+8. The invitation transition begins.
+
+The current camera journey stops too early.
+
+Increase the forward movement so the viewer genuinely feels that they have entered the venue.
+
+Do not simply zoom into the exterior image.
+
+Use the existing camera architecture and animation mechanics.
+
+Avoid sudden jumps, hard cuts, or arbitrary scale changes.
+
+## 5.4 Preserve the existing working timing
+
+Do not redesign the animation timings without understanding their current relationships.
+
+Adjust the movement distance and timing only as necessary.
+
+Keep the experience smooth and cinematic.
+
+The same interaction must remain usable on mobile.
+
+---
+
+# PART 6 — CREATE A PROPER BLUE-AND-WHITE INVITATION CARD
+
+The main invitation card emerging from the envelope needs a genuine visual redesign.
+
+It must look like a professionally designed physical engagement invitation.
+
+Do not simply add a blue border to the existing card.
+
+Do not use a generic rectangle with centred text.
+
+## 6.1 Card appearance
+
+Use:
+
+- White paper background.
+- Navy-blue typography.
+- Royal-blue decorative accents.
+- Fine border work.
+- Elegant corner detailing.
+- Subtle botanical illustrations.
+- A refined D & C monogram.
+- Properly arranged content.
+- Balanced negative space.
+
+The card should feel like an actual printed stationery product.
+
+## 6.2 Decorative composition
+
+Create a consistent decorative system.
+
+Possible elements:
+
+- Thin double-line borders.
+- Delicate floral corner illustrations.
+- Small botanical branches.
+- Elegant curved dividers.
+- Subtle symmetrical ornaments.
+- Fine geometric framing.
+- A restrained central motif.
+
+Use these elements strategically.
+
+Do not surround every piece of text with a box.
+
+Do not create excessive ornamentation.
+
+Do not make the card visually heavy.
+
+## 6.3 Content hierarchy
+
+The actual invitation content must remain accurate.
+
+Use the existing project data rather than inventing or changing event information.
+
+The visual hierarchy should prioritise:
+
+1. Original Ganpati artwork.
+2. Engagement invitation heading.
+3. Dhanashree & Chetan.
+4. Event date.
+5. Event time.
+6. Venue.
+7. Remaining invitation details.
+
+The couple's names should be prominent.
+
+The date, time, and venue should be easy to find.
+
+Use readable font sizes and appropriate line spacing.
+
+## 6.4 Ganpati artwork
+
+The original Ganpati artwork is supplied in the project.
+
+You must reuse that exact image.
+
+Do not regenerate it.
+
+Do not redraw it.
+
+Do not replace it with a stock illustration.
+
+Do not distort it.
+
+Preserve the aspect ratio.
+
+Its displayed size should be approximately 25–30% larger than the earlier design if that remains visually balanced.
+
+## 6.5 Actual functionality
+
+The invitation must remain a functioning interactive component.
+
+Do not convert the entire card into a flat image that prevents text interaction or existing functionality.
+
+Use generated visual assets as background, decorative elements, or stationery textures where appropriate.
+
+Render important text and interactive elements through the actual application.
+
+---
+
+# PART 7 — DESIGN THE PHYSICAL ENVELOPE
+
+The envelope must look like it belongs to the same invitation collection.
+
+The card and envelope should feel like matching physical stationery.
+
+## 7.1 Envelope appearance
+
+Use:
+
+- White paper.
+- Subtle light-blue details.
+- Navy-blue fold lines.
+- A refined envelope flap.
+- Clean proportions.
+- Fine decorative detailing.
+- A restrained D & C monogram.
+- Realistic paper depth and shadows.
+
+The envelope should not be overly decorative.
+
+It should be elegant and believable.
+
+## 7.2 Physical card relationship
+
+The invitation card must be positioned inside the envelope.
+
+The envelope must visibly sit below the emerging card.
+
+The card should not float independently in the middle of the screen.
+
+Use proper layering and perspective.
+
+The envelope should visually support the card.
+
+The card must appear to emerge from the envelope opening.
+
+The relationship should be immediately understandable to the viewer.
+
+## 7.3 Opening sequence
+
+Implement or refine the following:
+
+1. Closed envelope appears.
+2. Envelope flap opens.
+3. Card becomes visible inside the envelope.
+4. Card begins emerging.
+5. Card moves upwards smoothly.
+6. Card becomes fully visible.
+7. Guest can read and interact with the invitation.
+
+Make the physical sequence believable.
+
+Do not make the card appear instantly above the envelope.
+
+Do not make the card pass through the envelope body incorrectly.
+
+---
+
+# PART 8 — COMPLETE GREETING-CARD EXPERIENCE
+
+The guest-generated greeting card is separate from the main invitation card.
+
+It should be a beautifully designed piece of digital stationery.
+
+## 8.1 Export specifications
+
+The generated image must be:
+
+- 1080 pixels wide.
+- 1350 pixels tall.
+- 4:5 portrait.
+- PNG.
+- High quality.
+
+## 8.2 Visual structure
+
+Use this content hierarchy:
+
+**Top area**
+
+A LITTLE MESSAGE FOR YOU
+
+**Decorative identity**
+
+D & C monogram.
+
+**Artwork**
+
+Original Ganpati image.
+
+**Personal message**
+
+Guest name.
+
+Guest wishes.
+
+**Finishing details**
+
+Subtle blue border, delicate ornamental divider, and balanced spacing.
+
+## 8.3 Composition
+
+The guest name and wishes must be the main focus.
+
+The card must not have excessive blank space.
+
+The Ganpati artwork should be approximately 25–30% larger than the previous design.
+
+Keep the design consistent with the main invitation.
+
+Use the same navy, royal blue, light blue, and white palette.
+
+The text must have sufficient contrast.
+
+Long names must wrap correctly.
+
+Long wishes must fit inside the safe area.
+
+The design must not clip content.
+
+## 8.4 Preview and PNG consistency
+
+The browser preview and exported PNG must match.
+
+If the project uses a canvas-based renderer:
+
+- Update the actual drawing logic.
+- Update text placement.
+- Update image positioning.
+- Update borders and decorative elements.
+- Update wrapping and sizing.
+- Update the actual export logic.
+
+Do not only change the preview component.
+
+Do not produce a redesigned preview with an old exported image.
+
+---
+
+# PART 9 — PRESERVE AND IMPROVE ALL GREETING-CARD CONTROLS
+
+Keep the existing guest controls.
+
+Do not remove them.
+
+The guest must retain access to:
+
+- Preview.
+- Edit.
+- Download PNG.
+- Existing sharing functionality.
+- Continue or finish actions.
+
+All controls must work.
+
+## Button design
+
+Use a consistent button system:
+
+- Consistent heights.
+- Appropriate widths.
+- Matching corner radius.
+- Proper typography.
+- Clear primary and secondary actions.
+- Good spacing.
+- Suitable touch targets.
+
+Avoid inconsistent button sizing.
+
+Do not allow controls to overlap the card or envelope.
+
+On desktop, use a balanced arrangement.
+
+On mobile, stack or wrap controls appropriately.
+
+The guest should never have to search for the download action.
+
+---
+
+# PART 10 — THE CARD MUST RETURN INTO THE ENVELOPE
+
+This is an essential physical interaction.
+
+After the guest finishes their greeting:
+
+1. The greeting-card preview or letter transitions out of its editing state.
+2. The card moves towards the envelope.
+3. The card aligns with the envelope opening.
+4. The card slides inside.
+5. The card gradually becomes hidden behind the envelope body.
+6. The envelope flap closes.
+7. The closed envelope remains visible briefly.
+8. The envelope transitions out.
+9. The final thank-you sequence begins.
+
+The card must look like it is physically being packed.
+
+Do not simply fade the card away.
+
+Do not hide the envelope before the closing animation finishes.
+
+Do not start the final animation while the envelope is still open.
+
+Use a deterministic sequence with correctly ordered state transitions.
+
+---
+
+# PART 11 — FINAL THANK-YOU CARD
+
+Create a matching thank-you card.
+
+It must share the same stationery identity as the main invitation and greeting card.
+
+Exact wording:
+
+THANK YOU
+
+DHANASHREE & CHETAN
+
+Your lovely wishes mean the world to us.
+
+Thank you for being part of our happiness.
+
+Do not rewrite the copy.
+
+## Visual appearance
+
+- White background.
+- Navy typography.
+- Royal-blue accents.
+- Fine borders.
+- Subtle botanical or geometric ornaments.
+- Refined D & C detail if visually appropriate.
+- Elegant typography.
+- Balanced spacing.
+
+The card should look like a final piece of the same stationery collection.
+
+Do not create an unrelated design.
+
+---
+
+# PART 12 — FINAL ANIMATION AND BUTTON ALIGNMENT
+
+After the envelope closes and disappears:
+
+### Stage 1
+
+One SEND WISHES button appears in the centre.
+
+It remains the only foreground element briefly.
+
+### Stage 2
+
+The button smoothly moves downward.
+
+It must be the same button throughout.
+
+Do not destroy and recreate it.
+
+### Stage 3
+
+The thank-you card appears above it.
+
+Use a gentle fade and upward movement.
+
+### Stage 4
+
+Both settle into their final composition.
+
+The final composition must be:
+
+THANK-YOU CARD
+
+SEND WISHES BUTTON
+
+## Alignment requirements
+
+The card and button must:
+
+- Share a common horizontal centre.
+- Have balanced spacing.
+- Be aligned consistently.
+- Stay within the available viewport.
+- Never overlap.
+- Never be clipped.
+- Maintain the same visual relationship on mobile.
+
+Use a shared layout container and appropriate responsive constraints.
+
+Do not use arbitrary absolute positioning that breaks at different viewport sizes.
+
+The button should be visibly connected to the thank-you composition.
+
+---
+
+# PART 13 — WHATSAPP MULTI-RECIPIENT SELECTION
+
+This requirement is important.
+
+Both recipients must be selected by default.
+
+The recipient interface must contain exactly two recipients.
+
+**Recipient 1**
+
++91 93252 63646
+
+**Recipient 2**
+
++91 83087 75496
+
+## Initial selection state
+
+When the guest opens the recipient-selection interface:
+
+- Recipient 1 is checked.
+- Recipient 2 is checked.
+
+Both must visibly appear selected.
+
+## Selection behaviour
+
+The guest must be able to:
+
+- Keep both selected.
+- Select only the first.
+- Select only the second.
+- Deselect the first.
+- Deselect the second.
+- Select both again.
+
+Use actual multi-select state.
+
+Do not use radio buttons.
+
+## Continue action
+
+When both recipients are selected, allow the guest to proceed with both.
+
+When one recipient is selected, allow the guest to proceed with that one.
+
+When none is selected, show a clear instruction.
+
+## WhatsApp handoff
+
+Use the existing supported WhatsApp click-to-chat approach.
+
+Recipient 1:
+
+919325263646
+
+Recipient 2:
+
+918308775496
+
+Prepare an appropriate prefilled message.
+
+For two selected recipients, use a reliable sequential handoff if the browser blocks multiple chat windows.
+
+The sequence should:
+
+1. Open the first selected chat.
+2. Explain that the guest should return.
+3. Provide a clear continue action.
+4. Open the next selected chat.
+
+Do not claim that WhatsApp automatically sends messages.
+
+The guest must press Send inside WhatsApp.
+
+The locally generated PNG cannot reliably be attached through a normal click-to-chat URL.
+
+Keep the PNG download available and provide a clear manual attachment instruction.
+
+---
+
+# PART 14 — RESPONSIVE DESIGN
+
+The entire invitation must be designed for desktop and mobile.
+
+Test these desktop widths:
+
+- 1280px.
+- 1366px.
+- 1440px.
+- 1536px.
+
+Test these mobile widths:
+
+- 360px.
+- 375px.
+- 390px.
+- 430px.
+
+Pay special attention to:
+
+- Exterior composition.
+- Double doors.
+- Camera movement.
+- Foyer perspective.
+- Invitation card.
+- Envelope positioning.
+- Card opening.
+- Guest form.
+- Preview controls.
+- Download controls.
+- Envelope closing.
+- Final thank-you card.
+- SEND WISHES button.
+- Recipient selection modal.
+
+Requirements:
+
+- No horizontal scrolling.
+- No clipped artwork.
+- No overlapping controls.
+- No cropped names.
+- No unreadable text.
+- No misaligned buttons.
+- No modal overflow.
+- No broken animation positions.
+
+Do not solve mobile responsiveness by shrinking the entire website.
+
+Use appropriate responsive layouts and component dimensions.
+
+---
+
+# PART 15 — GENERATE ACTUAL VISUAL ASSETS
+
+Do not pretend that CSS changes are equivalent to generating new visual artwork.
+
+Use the available image-generation capability to generate the required assets.
+
+Generate separate assets for separate purposes.
+
+## Asset A — Banquet exterior
+
+Requirements:
+
+- Landscape composition.
+- Realistic commercial Indian banquet hall.
+- Moderate premium appearance.
+- Clearly visible double doors.
+- Realistic proportions.
+- No people blocking the entrance.
+- No signage or invented venue name.
+- No palace architecture.
+
+## Asset B — Matching banquet interior
+
+Requirements:
+
+- Landscape composition.
+- Matching architecture.
+- Realistic foyer.
+- Moderate ceiling height.
+- Practical flooring.
+- Tasteful lighting.
+- Visible inner doorway.
+- Clear forward camera path.
+
+## Asset C — Invitation-card decorative design
+
+Requirements:
+
+- Portrait composition.
+- White and blue stationery.
+- Fine borders.
+- Botanical line art.
+- Refined geometric elements.
+- Elegant decorative composition.
+- No fake text.
+- No generated event details.
+
+The actual invitation content must remain rendered by the application.
+
+## Asset D — Envelope design
+
+Requirements:
+
+- Appropriate envelope proportions.
+- White and light-blue paper.
+- Navy-blue fold detailing.
+- Clean flap.
+- Subtle monogram.
+- Realistic paper appearance.
+- Suitable for physical opening animation.
+
+## Asset E — Thank-you-card decorative design
+
+Requirements:
+
+- Matching stationery style.
+- Portrait or suitable card composition.
+- White background.
+- Navy and royal-blue details.
+- Elegant ornaments.
+- Enough space for actual thank-you text.
+
+## Asset F — Optional decorative assets
+
+Generate separate transparent-background decorative elements only when necessary.
+
+For example:
+
+- Fine botanical corner illustrations.
+- Subtle dividers.
+- Small ornamental line elements.
+- D & C decorative frame.
+
+Do not generate a collage of multiple assets.
+
+Do not include text inside decorative assets.
+
+Do not add watermarks.
+
+Do not generate another Ganpati image.
+
+### Important asset quality requirement
+
+Inspect every generated image before integrating it.
+
+Reject assets that contain:
+
+- Distorted architecture.
+- Unnatural doors.
+- Unusable perspective.
+- Random text.
+- Watermarks.
+- Excessive decoration.
+- Inconsistent lighting.
+- Inappropriate luxury styling.
+- Unnecessary people.
+
+Generate a better version if an asset does not meet the requirements.
+
+---
+
+# PART 16 — INTEGRATE ALL ASSETS INTO THE ACTUAL WEBSITE
+
+Asset generation is only one part of the work.
+
+After generating the artwork:
+
+1. Save the actual files in the appropriate project directories.
+2. Connect the new exterior artwork to the real entrance component.
+3. Connect the foyer artwork to the actual interior transition.
+4. Integrate invitation decorations into the actual invitation card.
+5. Integrate the envelope appearance into the real envelope component.
+6. Integrate thank-you decorations into the actual final screen.
+7. Update the real greeting-card PNG renderer.
+8. Preserve the original Ganpati artwork.
+9. Verify every image path.
+10. Verify the production build.
+
+Do not leave generated images unused.
+
+Do not generate new assets and continue showing the old images.
+
+Do not break the existing deployment base path.
+
+---
+
+# PART 17 — TECHNICAL QUALITY
+
+Inspect and update the existing implementation carefully.
+
+Requirements:
+
+- One coherent animation state system.
+- No duplicate thank-you components.
+- No duplicate buttons.
+- No duplicated recipient dialogs.
+- No competing timers.
+- No broken event listeners.
+- No dead controls.
+- No incorrect state transitions.
+- No broken imports.
+- No broken asset paths.
+- No console errors introduced by the changes.
+
+Respect `prefers-reduced-motion`.
+
+The experience must still reach the correct final state when animations are reduced.
+
+Preserve the existing frontend-only architecture.
+
+---
+
+# PART 18 — ACTUAL TESTING
+
+Do not declare completion merely because the production build succeeds.
+
+You must verify the real application.
+
+## Visual verification
+
+Open the actual website or local development application and inspect:
+
+1. Exterior entrance.
+2. Double-door opening.
+3. Camera journey.
+4. Interior foyer.
+5. Main invitation.
+6. Envelope.
+7. Card emergence.
+8. Greeting-card form.
+9. Greeting-card preview.
+10. Generated PNG.
+11. Existing card controls.
+12. Card returning into envelope.
+13. Envelope closing.
+14. Final thank-you composition.
+15. WhatsApp recipient interface.
+
+## Functional verification
+
+Test:
+
+- Guest name input.
+- Guest wishes input.
+- PNG generation.
+- PNG download.
+- Preview.
+- Edit.
+- Envelope opening.
+- Envelope closing.
+- Final animation.
+- Both recipients selected by default.
+- Deselecting one recipient.
+- Selecting one recipient only.
+- Selecting both.
+- Empty selection validation.
+- Sequential WhatsApp handoff.
+
+## Build verification
+
+Run the production build.
+
+Fix all errors introduced by your modifications.
+
+Inspect the generated production assets.
+
+Do not claim that you tested something you only inspected in source code.
+
+If you cannot visually open the application, say so clearly.
+
+---
+
+# PART 19 — IMPLEMENTATION WORKFLOW
+
+Follow this order.
+
+**Phase 1: Audit**
+
+Understand the current application, assets, rendering flow, and animation architecture.
+
+**Phase 2: Art direction**
+
+Establish one coherent visual system for the entire invitation.
+
+**Phase 3: Asset generation**
+
+Generate and inspect the new exterior, interior, invitation decorations, envelope, and thank-you decorations.
+
+**Phase 4: Asset integration**
+
+Place the generated assets in the correct directories and connect them to the real components.
+
+**Phase 5: Entrance refinement**
+
+Improve the exterior, double doors, camera movement, and interior foyer.
+
+**Phase 6: Stationery redesign**
+
+Redesign the main invitation card, envelope, greeting card, and final thank-you card.
+
+**Phase 7: Interaction refinement**
+
+Implement the physical card emergence, return, packing, envelope closure, and final animation.
+
+**Phase 8: WhatsApp interaction**
+
+Implement the correct multi-recipient selection behaviour.
+
+**Phase 9: Responsive refinement**
+
+Test desktop and mobile dimensions.
+
+**Phase 10: Verification**
+
+Run the application, visually inspect it, test the interactions, and run the production build.
+
+Do not stop after Phase 1.
+
+Do not stop after generating images.
+
+Do not stop after modifying components.
+
+Complete the entire workflow.
+
+---
+
+# PART 20 — FINAL ACCEPTANCE CRITERIA
+
+The work is complete only when all of the following are true:
+
+- [ ] The exterior looks like a realistic moderately premium Indian banquet hall.
+- [ ] The building is not overly luxurious.
+- [ ] The two entrance doors are clearly visible.
+- [ ] Both doors open naturally.
+- [ ] The camera travels farther inside.
+- [ ] The camera finishes closer to the inner doorway.
+- [ ] The foyer matches the exterior architecture.
+- [ ] The invitation uses a proper blue-and-white design.
+- [ ] The original Ganpati artwork is preserved.
+- [ ] The invitation looks like physical wedding stationery.
+- [ ] The envelope matches the invitation.
+- [ ] The card physically emerges from the envelope.
+- [ ] The guest can enter their wishes.
+- [ ] Existing Preview functionality works.
+- [ ] Existing Edit functionality works.
+- [ ] Existing Download PNG functionality works.
+- [ ] The PNG is 1080 × 1350.
+- [ ] The exported PNG matches its preview.
+- [ ] The guest card has balanced composition.
+- [ ] The card returns inside the envelope.
+- [ ] The envelope closes around the card.
+- [ ] The final thank-you card appears after closure.
+- [ ] The thank-you card matches the stationery design.
+- [ ] The SEND WISHES button is correctly aligned.
+- [ ] Both recipients are selected by default.
+- [ ] The guest can select either or both recipients.
+- [ ] WhatsApp handoff works for selected recipients.
+- [ ] Desktop layouts work.
+- [ ] Mobile layouts work.
+- [ ] Production build succeeds.
+
+# FINAL INSTRUCTION
+
+I want you to treat this as a complete visual-design and implementation assignment.
+
+Do not make random CSS changes.
+
+Do not generate one collage and pretend that all assets are ready.
+
+Do not leave generated artwork disconnected from the application.
+
+Do not remove existing working functionality.
+
+Do not claim completion without actual verification.
+
+**Generate the visual assets properly. Integrate them properly. Redesign the actual components. Preserve the existing interactions. Test the complete experience.**
+
+The final result must feel like a professionally designed, cohesive blue-and-white digital engagement invitation, not a collection of unrelated AI-generated images and superficial UI changes.

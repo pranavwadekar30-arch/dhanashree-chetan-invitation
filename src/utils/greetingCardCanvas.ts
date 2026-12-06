@@ -1,4 +1,8 @@
 import { INVITATION_CONTENT } from '../data/invitation';
+import {
+  getKeepsakeAccentSprigDataUrl,
+  getKeepsakeCornerFloralDataUrl,
+} from './floralSvg';
 import { buildGreetingFilename, dataUrlToPngFile } from './wishes';
 
 export const GREETING_CARD_WIDTH = 1080;
@@ -30,10 +34,6 @@ function logDevStage(stage: string, details?: Record<string, unknown>) {
   }
 }
 
-/**
- * Pure word-and-grapheme wrapper that preserves explicit newlines and gracefully splits
- * ultra-long unbroken tokens (including Unicode/Devanagari/emoji) without clipping width.
- */
 export function wrapCanvasText(
   text: string,
   measureWidth: (segment: string) => number,
@@ -70,7 +70,6 @@ export function wrapCanvasText(
       if (measureWidth(word) <= maxWidth) {
         currentLine = word;
       } else {
-        // Break single ultra-long word cleanly by grapheme/codepoint
         const chars = Array.from(word);
         let chunk = '';
         for (const ch of chars) {
@@ -94,10 +93,6 @@ export function wrapCanvasText(
   return lines.length > 0 ? lines : [''];
 }
 
-/**
- * Computes responsive typography sizing so short, long (up to 260 chars), multiline,
- * unbroken-token, and Unicode greetings always fit comfortably inside the stationery frame.
- */
 export function fitGreetingTypography(params: {
   name: string;
   message: string;
@@ -178,7 +173,7 @@ export function fitGreetingTypography(params: {
   };
 }
 
-async function waitForGreetingFonts(needsDevanagari: boolean): Promise<void> {
+async function waitForGreetingFonts(): Promise<void> {
   if (typeof document === 'undefined' || !document.fonts) return;
   try {
     const fontLoadPromises: Array<Promise<unknown>> = [
@@ -186,17 +181,13 @@ async function waitForGreetingFonts(needsDevanagari: boolean): Promise<void> {
       document.fonts.load('italic 600 68px "Cormorant Garamond"'),
       document.fonts.load('400 38px "Playfair Display"'),
       document.fonts.load('600 21px "Montserrat"'),
+      document.fonts.load('500 28px "Noto Serif Devanagari"'),
     ];
-    if (needsDevanagari) {
-      fontLoadPromises.push(document.fonts.load('400 36px "Noto Serif Devanagari"'));
-    }
     await Promise.race([
       Promise.allSettled(fontLoadPromises),
-      new Promise<void>((resolve) => window.setTimeout(resolve, 750)),
+      new Promise<void>((resolve) => window.setTimeout(resolve, 850)),
     ]);
-  } catch {
-    // Graceful system-serif fallback if browser restricts font loading
-  }
+  } catch {}
 }
 
 function createPaperDotPattern(ctx: CanvasRenderingContext2D): CanvasPattern | null {
@@ -266,25 +257,53 @@ function drawRoundedRectPath(
   ctx.closePath();
 }
 
-function drawCornerBrackets(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number) {
-  const arm = 26;
+/**
+ * Draws an architectural inverted-scallop (notched-corner) ceremonial frame distinct from Card 1 & Card 2.
+ */
+function drawNotchedFramePath(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  notch: number,
+) {
+  ctx.beginPath();
+  ctx.moveTo(x + notch, y);
+  ctx.lineTo(x + w - notch, y);
+  ctx.arc(x + w, y, notch, Math.PI, Math.PI * 0.5, true);
+  ctx.lineTo(x + w, y + h - notch);
+  ctx.arc(x + w, y + h, notch, Math.PI * 1.5, Math.PI, true);
+  ctx.lineTo(x + notch, y + h);
+  ctx.arc(x, y + h, notch, 0, Math.PI * 1.5, true);
+  ctx.lineTo(x, y + notch);
+  ctx.arc(x, y, notch, Math.PI * 0.5, 0, true);
+  ctx.closePath();
+}
+
+function drawDiamondCapLine(
+  ctx: CanvasRenderingContext2D,
+  centerX: number,
+  y: number,
+  halfWidth: number,
+) {
   ctx.save();
-  ctx.strokeStyle = 'rgba(36, 82, 138, 0.45)';
-  ctx.lineWidth = 2;
+  ctx.strokeStyle = 'rgba(36, 82, 138, 0.42)';
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.moveTo(centerX - halfWidth, y);
+  ctx.lineTo(centerX + halfWidth, y);
+  ctx.stroke();
 
-  const corners: Array<[number, number, number, number]> = [
-    [x, y, 1, 1],
-    [x + w, y, -1, 1],
-    [x, y + h, 1, -1],
-    [x + w, y + h, -1, -1],
-  ];
-
-  for (const [cx, cy, sx, sy] of corners) {
+  ctx.fillStyle = '#24528A';
+  for (const dx of [-halfWidth, halfWidth]) {
     ctx.beginPath();
-    ctx.moveTo(cx, cy + sy * arm);
-    ctx.lineTo(cx, cy);
-    ctx.lineTo(cx + sx * arm, cy);
-    ctx.stroke();
+    ctx.moveTo(centerX + dx, y - 4.5);
+    ctx.lineTo(centerX + dx + 4.5, y);
+    ctx.lineTo(centerX + dx, y + 4.5);
+    ctx.lineTo(centerX + dx - 4.5, y);
+    ctx.closePath();
+    ctx.fill();
   }
   ctx.restore();
 }
@@ -294,7 +313,6 @@ function drawHeartDivider(ctx: CanvasRenderingContext2D, centerX: number, center
   ctx.strokeStyle = 'rgba(16, 45, 85, 0.35)';
   ctx.lineWidth = 1.6;
 
-  // Left & right hairline strokes
   ctx.beginPath();
   ctx.moveTo(centerX - 150, centerY);
   ctx.lineTo(centerX - 24, centerY);
@@ -302,7 +320,6 @@ function drawHeartDivider(ctx: CanvasRenderingContext2D, centerX: number, center
   ctx.lineTo(centerX + 150, centerY);
   ctx.stroke();
 
-  // Small ornamental dots
   ctx.fillStyle = '#24528A';
   for (const dx of [-24, 24, -150, 150]) {
     ctx.beginPath();
@@ -310,7 +327,6 @@ function drawHeartDivider(ctx: CanvasRenderingContext2D, centerX: number, center
     ctx.fill();
   }
 
-  // Center heart icon
   ctx.fillStyle = '#102D55';
   ctx.beginPath();
   ctx.moveTo(centerX, centerY + 9);
@@ -373,44 +389,29 @@ async function canvasToPngBlob(canvas: HTMLCanvasElement): Promise<{ blob: Blob 
     new Promise<Blob | null>((resolve) => {
       try {
         canvas.toBlob((result) => {
-          logDevStage('Step 9b: canvas.toBlob callback fired', { size: result?.size ?? 0 });
           resolve(result);
         }, 'image/png', 1.0);
-      } catch (err) {
-        logDevStage('Step 9b: canvas.toBlob threw', { err: String(err) });
+      } catch {
         resolve(null);
       }
     }),
-    new Promise<null>((resolve) =>
-      window.setTimeout(() => {
-        logDevStage('Step 9b: canvas.toBlob timed out after 1800ms');
-        resolve(null);
-      }, 1800),
-    ),
+    new Promise<null>((resolve) => window.setTimeout(() => resolve(null), 1800)),
   ]);
 
   if (blob && blob.size > 0) {
     return { blob, fallbackDataUrl: null };
   }
 
-  logDevStage('Step 9c: Falling back to canvas.toDataURL');
   try {
     const dataUrl = canvas.toDataURL('image/png');
-    logDevStage('Step 9d: canvas.toDataURL finished', { len: dataUrl?.length ?? 0 });
     if (dataUrl && dataUrl.startsWith('data:image/png')) {
       return { blob: null, fallbackDataUrl: dataUrl };
     }
-  } catch (err) {
-    logDevStage('Step 9d: canvas.toDataURL threw', { err: String(err) });
-  }
+  } catch {}
 
   return { blob: null, fallbackDataUrl: null };
 }
 
-/**
- * Independent HTML5 Canvas 1080x1350 PNG greeting card generator.
- * Replaces fragile DOM-cloning screenshots with deterministic pixel painting.
- */
 export async function generatePersonalGreetingCardPng(params: {
   guestName: string;
   wishes: string;
@@ -418,17 +419,10 @@ export async function generatePersonalGreetingCardPng(params: {
   const cleanName = params.guestName.trim();
   const cleanWishes = params.wishes.replace(/\r\n/g, '\n').trim();
 
-  // Step 1: Validate inputs
-  logDevStage('Step 1: Validate inputs', {
-    nameLength: cleanName.length,
-    wishesLength: cleanWishes.length,
-  });
   if (!cleanName || !cleanWishes) {
     throw new Error('Missing guest name or wishes for card generation.');
   }
 
-  // Step 2: Prepare high-resolution 1080x1350 Canvas with direct CPU readback
-  logDevStage('Step 2: Initialize 1080x1350 Canvas');
   const canvas = document.createElement('canvas');
   canvas.width = GREETING_CARD_WIDTH;
   canvas.height = GREETING_CARD_HEIGHT;
@@ -437,90 +431,173 @@ export async function generatePersonalGreetingCardPng(params: {
     throw new Error('2D rendering context is unavailable.');
   }
 
-  // Step 3 & 4: Load fonts and decode Ganpati illustration in parallel with safe timeouts
-  logDevStage('Step 3 & 4: Await web fonts and Ganpati illustration');
-  const needsDevanagari = /[\u0900-\u097F]/.test(`${cleanName}${cleanWishes}`);
-  const [, ganpatiImage] = await Promise.all([
-    waitForGreetingFonts(needsDevanagari),
+  const [, ganpatiImage, keepsakeCornerImage, keepsakeSprigImage] = await Promise.all([
+    waitForGreetingFonts(),
     loadImageAsset(INVITATION_CONTENT.ganpatiSrc),
+    loadImageAsset(getKeepsakeCornerFloralDataUrl()),
+    loadImageAsset(getKeepsakeAccentSprigDataUrl()),
   ]);
 
-  // Step 5: Paint navy-and-white textured stationery background & double framing
-  logDevStage('Step 5: Paint stationery card background and matting');
+  // 1. Crisp Outer White Card Stock & Deep Navy Keepsake Border
   ctx.fillStyle = '#FFFFFF';
   ctx.fillRect(0, 0, GREETING_CARD_WIDTH, GREETING_CARD_HEIGHT);
 
-  // Outer navy border card
-  drawRoundedRectPath(ctx, 18, 18, GREETING_CARD_WIDTH - 36, GREETING_CARD_HEIGHT - 36, 44);
-  ctx.fillStyle = '#FFFFFF';
+  drawRoundedRectPath(ctx, 18, 18, GREETING_CARD_WIDTH - 36, GREETING_CARD_HEIGHT - 36, 26);
+  ctx.fillStyle = '#0B2142';
   ctx.fill();
-  ctx.lineWidth = 3;
+
+  // 2. Refined Powder-Blue Keepsake Mat Band (Distinct architectural framing for Card 3)
+  drawRoundedRectPath(ctx, 26, 26, GREETING_CARD_WIDTH - 52, GREETING_CARD_HEIGHT - 52, 20);
+  const matGradient = ctx.createLinearGradient(0, 26, 0, GREETING_CARD_HEIGHT - 26);
+  matGradient.addColorStop(0, '#EDF4FC');
+  matGradient.addColorStop(0.5, '#E4EEF9');
+  matGradient.addColorStop(1, '#EDF4FC');
+  ctx.fillStyle = matGradient;
+  ctx.fill();
+
+  // 3. Crisp White Inner Keepsake Panel with Subtle Cotton Paper Texture
+  drawRoundedRectPath(ctx, 50, 50, GREETING_CARD_WIDTH - 100, GREETING_CARD_HEIGHT - 100, 14);
+  const paperGradient = ctx.createLinearGradient(0, 50, 0, GREETING_CARD_HEIGHT - 50);
+  paperGradient.addColorStop(0, '#FFFFFF');
+  paperGradient.addColorStop(0.6, '#FCFDFE');
+  paperGradient.addColorStop(1, '#F8FBFF');
+  ctx.fillStyle = paperGradient;
+  ctx.fill();
+  ctx.lineWidth = 2.4;
   ctx.strokeStyle = '#102D55';
   ctx.stroke();
 
-  // Inner cotton stationery paper fill
-  drawRoundedRectPath(ctx, 44, 44, GREETING_CARD_WIDTH - 88, GREETING_CARD_HEIGHT - 88, 32);
-  const paperGradient = ctx.createLinearGradient(0, 44, 0, GREETING_CARD_HEIGHT - 44);
-  paperGradient.addColorStop(0, '#FFFFFF');
-  paperGradient.addColorStop(0.5, '#FAFBFD');
-  paperGradient.addColorStop(1, '#F5F8FC');
-  ctx.fillStyle = paperGradient;
-  ctx.fill();
-
-  // Subtle architectural dot paper texture inside inner bounds using fast CanvasPattern
   const dotPattern = createPaperDotPattern(ctx);
   if (dotPattern) {
     ctx.save();
-    drawRoundedRectPath(ctx, 44, 44, GREETING_CARD_WIDTH - 88, GREETING_CARD_HEIGHT - 88, 32);
+    drawRoundedRectPath(ctx, 50, 50, GREETING_CARD_WIDTH - 100, GREETING_CARD_HEIGHT - 100, 14);
     ctx.clip();
     ctx.fillStyle = dotPattern;
-    ctx.fillRect(44, 44, GREETING_CARD_WIDTH - 88, GREETING_CARD_HEIGHT - 88);
+    ctx.fillRect(50, 50, GREETING_CARD_WIDTH - 100, GREETING_CARD_HEIGHT - 100);
     ctx.restore();
   }
 
-  // Inner primary border & soft-blue matting border
-  drawRoundedRectPath(ctx, 44, 44, GREETING_CARD_WIDTH - 88, GREETING_CARD_HEIGHT - 88, 32);
-  ctx.lineWidth = 2;
-  ctx.strokeStyle = 'rgba(16, 45, 85, 0.85)';
+  // 4. Architectural Inverted-Notch Double Keepsake Frame
+  drawNotchedFramePath(ctx, 72, 72, GREETING_CARD_WIDTH - 144, GREETING_CARD_HEIGHT - 144, 24);
+  ctx.lineWidth = 1.8;
+  ctx.strokeStyle = 'rgba(16, 45, 85, 0.72)';
   ctx.stroke();
 
-  drawRoundedRectPath(ctx, 64, 64, GREETING_CARD_WIDTH - 128, GREETING_CARD_HEIGHT - 128, 22);
-  ctx.lineWidth = 1.2;
-  ctx.strokeStyle = 'rgba(65, 106, 158, 0.28)';
+  drawNotchedFramePath(ctx, 82, 82, GREETING_CARD_WIDTH - 164, GREETING_CARD_HEIGHT - 164, 18);
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = 'rgba(36, 82, 138, 0.36)';
   ctx.stroke();
 
-  drawCornerBrackets(ctx, 90, 90, GREETING_CARD_WIDTH - 180, GREETING_CARD_HEIGHT - 180);
+  // 5. Four-Corner Harmonious Botanical Keepsake Arrangement (Camellia/Cornflower + Accent Sprigs)
+  ctx.save();
+  drawRoundedRectPath(ctx, 50, 50, GREETING_CARD_WIDTH - 100, GREETING_CARD_HEIGHT - 100, 14);
+  ctx.clip();
 
-  // Step 6: Draw Top Header (Ganpati + Couple Names + Card Subtitle)
-  logDevStage('Step 6: Draw header crest & typography');
+  if (keepsakeCornerImage) {
+    const primarySize = 250;
+    const inset = 46;
+    ctx.globalAlpha = 0.95;
+    // Upper-left primary camellia bouquet
+    ctx.drawImage(keepsakeCornerImage, inset, inset, primarySize, primarySize);
+    // Lower-right primary camellia bouquet (180deg rotated)
+    ctx.save();
+    ctx.translate(GREETING_CARD_WIDTH - inset, GREETING_CARD_HEIGHT - inset);
+    ctx.rotate(Math.PI);
+    ctx.drawImage(keepsakeCornerImage, 0, 0, primarySize, primarySize);
+    ctx.restore();
+  }
+
+  if (keepsakeSprigImage) {
+    const secondarySize = 158;
+    const inset = 54;
+    ctx.globalAlpha = 0.9;
+    // Upper-right dainty accent sprig
+    ctx.drawImage(
+      keepsakeSprigImage,
+      GREETING_CARD_WIDTH - inset - secondarySize,
+      inset,
+      secondarySize,
+      secondarySize,
+    );
+    // Lower-left dainty accent sprig (180deg rotated)
+    ctx.save();
+    ctx.translate(inset + secondarySize, GREETING_CARD_HEIGHT - inset);
+    ctx.rotate(Math.PI);
+    ctx.drawImage(keepsakeSprigImage, 0, 0, secondarySize, secondarySize);
+    ctx.restore();
+  }
+  ctx.restore();
+
   const cx = GREETING_CARD_WIDTH / 2;
+
+  // 6. Subtle Ceremonial Arch Medallion Behind Ganpati Artwork
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(cx, 198, 98, Math.PI, 0, false);
+  ctx.lineTo(cx + 98, 258);
+  ctx.lineTo(cx - 98, 258);
+  ctx.closePath();
+  const haloGrad = ctx.createLinearGradient(cx, 100, cx, 258);
+  haloGrad.addColorStop(0, 'rgba(226, 237, 250, 0.72)');
+  haloGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+  ctx.fillStyle = haloGrad;
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(36, 82, 138, 0.28)';
+  ctx.lineWidth = 1.25;
+  ctx.beginPath();
+  ctx.arc(cx, 198, 98, Math.PI * 1.04, -Math.PI * 0.04, false);
+  ctx.stroke();
+  ctx.restore();
+
+  // 7. Original Ganpati Artwork
   if (ganpatiImage) {
-    const targetH = 142;
+    const targetH = 156;
     const targetW = Math.round((ganpatiImage.naturalWidth / ganpatiImage.naturalHeight) * targetH);
-    ctx.drawImage(ganpatiImage, cx - targetW / 2, 106, targetW, targetH);
+    ctx.drawImage(ganpatiImage, cx - targetW / 2, 114, targetW, targetH);
   } else {
-    drawVectorGanpatiFallbackCrest(ctx, cx, 176);
+    drawVectorGanpatiFallbackCrest(ctx, cx, 186);
   }
 
   ctx.textAlign = 'center';
   ctx.textBaseline = 'alphabetic';
 
+  // 8. Traditional Sanskrit Blessing
+  ctx.fillStyle = '#24528A';
+  ctx.font = '500 24px "Noto Serif Devanagari", Georgia, serif';
+  ctx.fillText(INVITATION_CONTENT.blessing, cx, 304);
+
+  // 9. Couple Identity & Greeting Heading
   ctx.fillStyle = '#102D55';
-  ctx.font = '600 44px "Cormorant Garamond", Georgia, serif';
-  ctx.fillText('DHANASHREE & CHETAN', cx, 304);
+  ctx.font = '600 46px "Cormorant Garamond", Georgia, serif';
+  ctx.fillText('DHANASHREE & CHETAN', cx, 362);
 
   ctx.fillStyle = '#24528A';
-  ctx.font = '600 20px "Montserrat", system-ui, sans-serif';
-  ctx.fillText('A  L I T T L E  M E S S A G E  F O R  Y O U', cx, 344);
+  ctx.font = '600 18.5px "Montserrat", system-ui, sans-serif';
+  ctx.fillText('A  L I T T L E  M E S S A G E  F O R  Y O U', cx, 398);
 
-  // Step 7: Draw Divider, Visitor Name & Visitor Wishes with adaptive wrapping
-  logDevStage('Step 7: Measure & wrap personalised visitor name and wishes');
-  drawHeartDivider(ctx, cx, 408);
+  drawHeartDivider(ctx, cx, 444);
 
-  const bodyTop = 468;
-  const footerStart = 1138;
-  const maxBodyHeight = footerStart - bodyTop - 32;
-  const maxTextWidth = GREETING_CARD_WIDTH - 220;
+  // 10. Dedicated Framed Guest Name & Wishes Sanctuary
+  const boxX = 128;
+  const boxY = 482;
+  const boxW = GREETING_CARD_WIDTH - 256;
+  const boxH = 602;
+
+  ctx.save();
+  drawRoundedRectPath(ctx, boxX, boxY, boxW, boxH, 18);
+  ctx.fillStyle = 'rgba(242, 247, 253, 0.72)';
+  ctx.fill();
+  ctx.lineWidth = 1.4;
+  ctx.strokeStyle = 'rgba(36, 82, 138, 0.28)';
+  ctx.stroke();
+  ctx.restore();
+
+  drawDiamondCapLine(ctx, cx, boxY + 28, 128);
+  drawDiamondCapLine(ctx, cx, boxY + boxH - 28, 128);
+
+  const bodyTop = boxY + 56;
+  const maxBodyHeight = boxH - 112;
+  const maxTextWidth = boxW - 88;
 
   const layout = fitGreetingTypography({
     name: cleanName,
@@ -543,7 +620,6 @@ export async function generatePersonalGreetingCardPng(params: {
   const totalBlockHeight = nameBlockHeight + 36 + messageBlockHeight;
   let cursorY = bodyTop + Math.max(0, (maxBodyHeight - totalBlockHeight) / 2);
 
-  // Paint visitor name
   ctx.fillStyle = '#0B2142';
   ctx.textBaseline = 'top';
   ctx.font = `italic 600 ${layout.nameFontSize}px "Cormorant Garamond", "Noto Serif Devanagari", Georgia, serif`;
@@ -552,17 +628,15 @@ export async function generatePersonalGreetingCardPng(params: {
     cursorY += layout.nameLineHeight;
   }
 
-  // Subtle decorative hairline beneath guest name
-  ctx.strokeStyle = 'rgba(36, 82, 138, 0.28)';
+  ctx.strokeStyle = 'rgba(36, 82, 138, 0.34)';
   ctx.lineWidth = 1.5;
   ctx.beginPath();
-  ctx.moveTo(cx - 46, cursorY + 12);
-  ctx.lineTo(cx + 46, cursorY + 12);
+  ctx.moveTo(cx - 52, cursorY + 12);
+  ctx.lineTo(cx + 52, cursorY + 12);
   ctx.stroke();
 
   cursorY += 36;
 
-  // Paint visitor wishes line-by-line
   ctx.fillStyle = '#102D55';
   ctx.font = `400 ${layout.messageFontSize}px "Playfair Display", "Cormorant Garamond", "Noto Serif Devanagari", Georgia, serif`;
   for (const line of layout.messageLines) {
@@ -572,24 +646,14 @@ export async function generatePersonalGreetingCardPng(params: {
     cursorY += layout.messageLineHeight;
   }
 
-  // Step 8: Draw Bottom Stationery Sign-off & D&C Monogram
-  logDevStage('Step 8: Draw footer sign-off and D&C monogram');
-  ctx.strokeStyle = 'rgba(16, 45, 85, 0.30)';
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(cx - 56, 1142);
-  ctx.lineTo(cx + 56, 1142);
-  ctx.stroke();
-
+  // 11. Polished Closing Sign-Off & Bespoke D&C Monogram
   ctx.textBaseline = 'alphabetic';
   ctx.fillStyle = '#24528A';
-  ctx.font = '600 19px "Montserrat", system-ui, sans-serif';
-  ctx.fillText('W I T H  L O V E  A N D  B E S T  W I S H E S', cx, 1184);
+  ctx.font = '600 18.5px "Montserrat", system-ui, sans-serif';
+  ctx.fillText('W I T H  L O V E  A N D  B E S T  W I S H E S', cx, 1146);
 
-  drawDCMonogram(ctx, cx, 1244);
+  drawDCMonogram(ctx, cx, 1212);
 
-  // Step 9: Export Canvas to PNG Blob (with toDataURL fallback)
-  logDevStage('Step 9: Export Canvas PNG blob');
   const filename = buildGreetingFilename(cleanName);
   const { blob, fallbackDataUrl } = await canvasToPngBlob(canvas);
 
@@ -598,7 +662,6 @@ export async function generatePersonalGreetingCardPng(params: {
   let usedObjectUrl = false;
 
   if (blob) {
-    // Step 10: Construct validated non-zero PNG File
     file = new File([blob], filename, { type: 'image/png' });
     previewUrl = URL.createObjectURL(blob);
     usedObjectUrl = true;
@@ -608,18 +671,9 @@ export async function generatePersonalGreetingCardPng(params: {
     usedObjectUrl = false;
   }
 
-  // Step 11: Validate resulting File & Preview URL
   if (!file || file.size <= 0 || !previewUrl) {
-    logDevStage('Step 11: PNG export validation failed');
     throw new Error('Generated PNG file was empty.');
   }
-
-  logDevStage('Step 12: Card PNG ready', {
-    filename: file.name,
-    bytes: file.size,
-    width: GREETING_CARD_WIDTH,
-    height: GREETING_CARD_HEIGHT,
-  });
 
   return {
     file,

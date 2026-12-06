@@ -3,7 +3,6 @@ import gsap from 'gsap';
 import { EntranceAnimation } from './components/entrance/EntranceAnimation';
 import { EventDetails } from './components/EventDetails';
 import { HeroSection } from './components/HeroSection';
-import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { WeddingNavbar } from './components/WeddingNavbar';
 import { WishesSection } from './components/WishesSection';
 
@@ -68,7 +67,6 @@ export default function App() {
     >
       {!doorsOpen && <EntranceAnimation onOpened={() => setDoorsOpen(true)} />}
 
-      <ScrollProgressBar visible={doorsOpen} />
       <WeddingNavbar />
 
       <main aria-hidden={!doorsOpen} className="pt-2 sm:pt-5 pb-10 sm:pb-14">
