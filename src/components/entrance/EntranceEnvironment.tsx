@@ -20,10 +20,10 @@ interface EntranceLayoutSpec {
 }
 
 const DESKTOP_SPEC: EntranceLayoutSpec = {
-  outerFacadeSrc: '/assets/entrance/outer-desktop.png',
-  foyerSrc: '/assets/entrance/foyer-desktop.png',
-  doorLeftSrc: '/assets/entrance/door-left-desktop.png',
-  doorRightSrc: '/assets/entrance/door-right-desktop.png',
+  outerFacadeSrc: '/dhanashree-chetan-invitation/assets/entrance/outer-desktop.png',
+  foyerSrc: '/dhanashree-chetan-invitation/assets/entrance/foyer-desktop.png',
+  doorLeftSrc: '/dhanashree-chetan-invitation/assets/entrance/door-left-desktop.png',
+  doorRightSrc: '/dhanashree-chetan-invitation/assets/entrance/door-right-desktop.png',
   stageClassName:
     'relative shrink-0 w-[max(100vw,calc(100dvh*16/9))] h-[max(100dvh,calc(100vw*9/16))]',
   transformOrigin: '50.04% 71.15%',
@@ -61,10 +61,10 @@ const DESKTOP_SPEC: EntranceLayoutSpec = {
 };
 
 const MOBILE_SPEC: EntranceLayoutSpec = {
-  outerFacadeSrc: '/assets/entrance/outer-mobile.png',
-  foyerSrc: '/assets/entrance/foyer-mobile.png',
-  doorLeftSrc: '/assets/entrance/door-left-mobile.png',
-  doorRightSrc: '/assets/entrance/door-right-mobile.png',
+  outerFacadeSrc: '/dhanashree-chetan-invitation/assets/entrance/outer-mobile.png',
+  foyerSrc: '/dhanashree-chetan-invitation/assets/entrance/foyer-mobile.png',
+  doorLeftSrc: '/dhanashree-chetan-invitation/assets/entrance/door-left-mobile.png',
+  doorRightSrc: '/dhanashree-chetan-invitation/assets/entrance/door-right-mobile.png',
   stageClassName:
     'relative shrink-0 w-[max(100vw,calc(100dvh*9/16))] h-[max(100dvh,calc(100vw*16/9))]',
   transformOrigin: '50.39% 70.25%',
